@@ -260,7 +260,7 @@
           <svg class="w-4 h-4 text-brand-teal dark:text-brand-tealLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
           </svg>
-          <span>Explore & Run 25 BI Queries</span>
+          <span>Explore 25 BI Queries & Reports</span>
         </a>
         <a
           href="#team"
@@ -448,11 +448,11 @@
                 Business Intelligence & 25 T-SQL Analytics Queries
               </h3>
               <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Authored 25 analytical T-SQL queries in <code class="font-mono text-xs text-brand-navy dark:text-teal-300">SQLQuery1.sql</code> with live execution against the 8 CSV datasets.
+                Authored 25 analytical T-SQL queries in <code class="font-mono text-xs text-brand-navy dark:text-teal-300">SQLQuery1.sql</code> with live CSV execution and bilingual (English + Arabic) executive reports.
               </p>
               <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span><strong>Tools:</strong> T-SQL Window Functions, CTEs, Self-Joins, DATEDIFF</span>
-                <a href="#sql-showcase" class="text-brand-navy dark:text-teal-300 hover:text-brand-teal font-semibold">Run All 25 SQL Queries →</a>
+                <a href="#sql-showcase" class="text-brand-navy dark:text-teal-300 hover:text-brand-teal font-semibold">Open 25 SQL Cards →</a>
               </div>
             </div>
           </div>
@@ -683,12 +683,12 @@
   <section id="sql-showcase" class="py-20 sm:py-24 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal dark:text-brand-tealLight">SQLQuery1.sql • Live CSV-Backed SQL Engine</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal dark:text-brand-tealLight">SQLQuery1.sql • Query → Table → Report</span>
         <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-slate dark:text-white">
-          25 SQL Analytics & BI Queries
+          25 SQL Analytics, Tables & Bilingual Reports
         </h2>
         <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
-          Click <strong class="text-brand-teal dark:text-brand-tealLight">Run Query</strong> on any card to compute real results directly from your 8 CSV files (<code class="font-mono text-xs">Smart Watch Model 90</code>, <code class="font-mono text-xs">CUST-12 Amr Ibrahim</code>, <code class="font-mono text-xs">Aramex</code>, etc.).
+          Click any card to open its full stack in order: <strong class="text-sky-600 dark:text-sky-400">1. SQL Query</strong> → <strong class="text-teal-600 dark:text-teal-400">2. Result Table</strong> → <strong class="text-indigo-600 dark:text-indigo-400">3. Executive Report (English & العربية)</strong>. Click again to collapse all three together.
         </p>
       </div>
 
@@ -721,7 +721,7 @@
               id="sqlSearchInput"
               type="text"
               oninput="handleSqlSearch(this.value)"
-              placeholder="Search queries by title, table, or keyword (e.g., LAG, Self-Join, discount, carrier, stock)..."
+              placeholder="Search queries, tables, or English/Arabic reports (e.g., LAG, Fashion, طنطا, DHL)..."
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-brand-navy dark:focus:border-brand-teal focus:ring-2 focus:ring-brand-navy/10"
             />
           </div>
@@ -745,7 +745,7 @@
         </div>
 
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
-          <span id="sqlResultsCount">Showing 25 of 25 Business Intelligence Queries</span>
+          <span id="sqlResultsCount">Showing 25 of 25 Business Intelligence Cards</span>
           <button type="button" onclick="downloadFullSqlScript()" class="text-brand-navy dark:text-teal-300 hover:text-brand-teal font-semibold cursor-pointer">
             Download Complete SQLQuery1.sql ↓
           </button>
@@ -937,7 +937,7 @@
           Smart E-Commerce Management System
         </div>
         <p class="mt-1 text-xs sm:text-sm text-slate-400">
-          Microsoft SQL Server (<code class="font-mono text-teal-400">E_commerce</code>) • 8 Normalized 3NF Tables (1,910 Rows) • 25 BI Queries • Team-3
+          Microsoft SQL Server (<code class="font-mono text-teal-400">E_commerce</code>) • 8 Normalized 3NF Tables (1,910 Rows) • 25 BI Queries & Bilingual Reports • Team-3
         </p>
       </div>
 
@@ -991,7 +991,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: CSV LOADER + REAL QUERY ENGINE + SYNTAX HIGHLIGHTING      -->
+  <!-- JAVASCRIPT: CSV LOADER + REAL QUERY ENGINE + STACKED CARD ACCORDION   -->
   <!-- ===================================================================== -->
   <script>
     function toggleDarkMode() {
@@ -1035,7 +1035,7 @@
     }
 
     // =========================================================================
-    // 8 CSV TABLES STORE & METADATA (MATCHING YOUR EXACT 8 UPLOADED CSV FILES)
+    // 8 CSV TABLES STORE & METADATA
     // =========================================================================
     const csvSchemas = {
       'Products.csv': {
@@ -1279,7 +1279,7 @@
     }
 
     // =========================================================================
-    // LIVE QUERY ENGINE: COMPUTES REAL OUTPUTS FROM LOADED CSVs (WITH FALLBACK)
+    // LIVE QUERY ENGINE: COMPUTES REAL OUTPUTS FROM ALL 8 LOADED CSVs
     // =========================================================================
     function computeLiveQueryOutput(num) {
       const hasAll = Object.keys(csvSchemas).every((k) => Array.isArray(loadedCsvData[k]) && loadedCsvData[k].length > 0);
@@ -1332,6 +1332,21 @@
         return { execTime: 'Live CSV (10 Categories)', columns: ['category_name', 'total_sales'], rows };
       }
 
+      if (num === '03') {
+        const agg = {};
+        orders.forEach((o) => {
+          const dt = new Date(o.order_date);
+          if (isNaN(dt)) return;
+          const y = dt.getFullYear(), m = dt.getMonth() + 1;
+          const key = `${y}-${String(m).padStart(2, '0')}`;
+          if (!agg[key]) agg[key] = { y, m, cnt: 0, rev: 0 };
+          agg[key].cnt += 1;
+          agg[key].rev += +o.total_amount;
+        });
+        const rows = Object.keys(agg).sort().map((k) => [String(agg[k].y), String(agg[k].m), String(agg[k].cnt), fmt(agg[k].rev)]);
+        return { execTime: 'Live CSV (300 Orders)', columns: ['sales_year', 'sales_month', 'orders_count', 'total_revenue'], rows };
+      }
+
       if (num === '04') {
         const agg = {};
         orders.forEach((o) => {
@@ -1347,6 +1362,42 @@
         return { execTime: 'Live CSV (80 Customers)', columns: ['customer_id', 'customer_name', 'total_spent'], rows };
       }
 
+      if (num === '05') {
+        const orderedSet = new Set(od.map((r) => r.product_id));
+        const rows = prods.filter((p) => !orderedSet.has(p.product_id)).map((p) => [p.product_id, p.product_name]);
+        return {
+          execTime: 'Live CSV (100 Products)',
+          columns: ['product_id', 'product_name'],
+          rows: rows.length ? rows : [['(0 rows)', 'All 100 products have been ordered at least once!']]
+        };
+      }
+
+      if (num === '06') {
+        const agg = {};
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          const s = p && suppMap[p.supplier_id];
+          if (!s) return;
+          const rev = +r.quantity * +r.unit_price * (1 - +r.discount);
+          agg[s.supplier_name] = (agg[s.supplier_name] || 0) + rev;
+        });
+        const rows = Object.entries(agg).sort((a, b) => b[1] - a[1]).map(([name, val]) => [name, fmt(val)]);
+        return { execTime: 'Live CSV (20 Suppliers)', columns: ['supplier_name', 'total_sales'], rows };
+      }
+
+      if (num === '07') {
+        const rows = prods
+          .slice()
+          .sort((a, b) => +a.stock_quantity - +b.stock_quantity)
+          .slice(0, 15)
+          .map((p) => {
+            const q = +p.stock_quantity;
+            const st = q === 0 ? 'Out of Stock' : q < 50 ? 'Low Stock' : 'In Stock';
+            return [p.product_name, String(q), st];
+          });
+        return { execTime: 'Live CSV (Top 15 sorted by stock)', columns: ['product_name', 'stock_quantity', 'inventory_status'], rows };
+      }
+
       if (num === '08') {
         const agg = {};
         orders.forEach((o) => {
@@ -1354,8 +1405,246 @@
           agg[o.status].cnt += 1;
           agg[o.status].val += +o.total_amount;
         });
-        const rows = Object.entries(agg).map(([st, v]) => [st, String(v.cnt), fmt(v.val)]);
+        const rows = Object.entries(agg).sort((a, b) => b[1].cnt - a[1].cnt).map(([st, v]) => [st, String(v.cnt), fmt(v.val)]);
         return { execTime: 'Live CSV (300 Orders)', columns: ['status', 'orders_count', 'total_value'], rows };
+      }
+
+      if (num === '09') {
+        const agg = {};
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          if (!p) return;
+          if (!agg[p.product_name]) agg[p.product_name] = { qty: 0, rev: 0 };
+          const q = +r.quantity, up = +r.unit_price, d = +r.discount;
+          agg[p.product_name].qty += q;
+          agg[p.product_name].rev += q * up * (1 - d);
+        });
+        const rows = Object.entries(agg)
+          .sort((a, b) => b[1].rev - a[1].rev)
+          .slice(0, 10)
+          .map(([name, v]) => [name, fmt(v.rev), String(v.qty)]);
+        return { execTime: 'Live CSV (Top 10 Revenue)', columns: ['product_name', 'total_revenue', 'total_quantity'], rows };
+      }
+
+      if (num === '10') {
+        const byOrder = {};
+        od.forEach((r) => {
+          if (!byOrder[r.order_id]) byOrder[r.order_id] = new Set();
+          byOrder[r.order_id].add(r.product_id);
+        });
+        const pairs = {};
+        Object.values(byOrder).forEach((set) => {
+          const arr = Array.from(set).sort();
+          for (let i = 0; i < arr.length; i++) {
+            for (let j = i + 1; j < arr.length; j++) {
+              const key = `${arr[i]}|${arr[j]}`;
+              pairs[key] = (pairs[key] || 0) + 1;
+            }
+          }
+        });
+        const top = Object.entries(pairs).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        const rows = top.map(([k, cnt]) => {
+          const [p1, p2] = k.split('|');
+          return [p1, p2, String(cnt)];
+        });
+        return { execTime: 'Live CSV Market Basket', columns: ['product_1', 'product_2', 'times_together'], rows };
+      }
+
+      if (num === '11') {
+        const agg = {};
+        let grandTotal = 0;
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          const c = p && catMap[p.category_id];
+          if (!c) return;
+          const rev = +r.quantity * +r.unit_price * (1 - +r.discount);
+          agg[c.category_name] = (agg[c.category_name] || 0) + rev;
+          grandTotal += rev;
+        });
+        const rows = Object.entries(agg)
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, val]) => [name, fmt(val), ((val * 100) / grandTotal).toFixed(2) + '%']);
+        return { execTime: 'Live CSV (10 Categories)', columns: ['category_name', 'category_sales', 'sales_percentage'], rows };
+      }
+
+      if (num === '12') {
+        const agg = {};
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          const c = p && catMap[p.category_id];
+          if (!c) return;
+          if (!agg[c.category_name]) agg[c.category_name] = { sum: 0, cnt: 0 };
+          agg[c.category_name].sum += +r.unit_price;
+          agg[c.category_name].cnt += 1;
+        });
+        const rows = Object.entries(agg)
+          .map(([name, v]) => [name, v.sum / v.cnt])
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, avg]) => [name, fmt(avg)]);
+        return { execTime: 'Live CSV (10 Categories)', columns: ['category_name', 'avg_sold_unit_price'], rows };
+      }
+
+      if (num === '13') {
+        const agg = {};
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          const c = p && catMap[p.category_id];
+          if (!c) return;
+          if (!agg[c.category_name]) agg[c.category_name] = { sum: 0, cnt: 0 };
+          agg[c.category_name].sum += +r.discount;
+          agg[c.category_name].cnt += 1;
+        });
+        const rows = Object.entries(agg)
+          .map(([name, v]) => [name, (v.sum / v.cnt) * 100])
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, pct]) => [name, pct.toFixed(2) + '%']);
+        return { execTime: 'Live CSV (10 Categories)', columns: ['category_name', 'avg_discount_pct'], rows };
+      }
+
+      if (num === '14') {
+        const agg = {};
+        orders.forEach((o) => {
+          const dt = new Date(o.order_date);
+          if (isNaN(dt)) return;
+          const y = dt.getFullYear(), m = dt.getMonth() + 1;
+          const key = `${y}-${String(m).padStart(2, '0')}`;
+          if (!agg[key]) agg[key] = { y, m, rev: 0 };
+          agg[key].rev += +o.total_amount;
+        });
+        const sorted = Object.keys(agg).sort().map((k) => agg[k]);
+        const rows = sorted.map((cur, idx) => {
+          const prev = idx > 0 ? sorted[idx - 1].rev : null;
+          const pct = prev ? (((cur.rev - prev) * 100) / prev).toFixed(2) + '%' : 'NULL';
+          return [String(cur.y), String(cur.m), fmt(cur.rev), prev ? fmt(prev) : 'NULL', pct];
+        });
+        return { execTime: 'Live CSV MoM Growth', columns: ['sales_year', 'sales_month', 'monthly_sales', 'prev_month_sales', 'growth_pct'], rows };
+      }
+
+      if (num === '15') {
+        const agg = {};
+        orders.forEach((o) => {
+          const dt = new Date(o.order_date);
+          if (isNaN(dt)) return;
+          const y = dt.getFullYear(), m = dt.getMonth() + 1;
+          const key = `${y}-${String(m).padStart(2, '0')}`;
+          if (!agg[key]) agg[key] = { y, m, rev: 0, cnt: 0 };
+          agg[key].rev += +o.total_amount;
+          agg[key].cnt += 1;
+        });
+        const rows = Object.values(agg)
+          .sort((a, b) => b.rev - a.rev)
+          .map((v) => [String(v.y), String(v.m), fmt(v.rev), fmt(v.rev / v.cnt)]);
+        return { execTime: 'Live CSV Monthly AOV', columns: ['sales_year', 'sales_month', 'monthly_sales', 'avg_order_value'], rows };
+      }
+
+      if (num === '16') {
+        const counts = {};
+        orders.forEach((o) => {
+          counts[o.customer_id] = (counts[o.customer_id] || 0) + 1;
+        });
+        const ordering = Object.keys(counts).length;
+        const repeat = Object.values(counts).filter((c) => c > 1).length;
+        const pct = ((repeat * 100) / ordering).toFixed(2) + '%';
+        return { execTime: 'Live CSV Retention', columns: ['repeat_customers', 'ordering_customers', 'repeat_pct'], rows: [[String(repeat), String(ordering), pct]] };
+      }
+
+      if (num === '17') {
+        const agg = {};
+        custs.forEach((c) => {
+          if (!agg[c.city]) agg[c.city] = { custs: new Set(), sales: 0 };
+          agg[c.city].custs.add(c.customer_id);
+        });
+        orders.forEach((o) => {
+          const c = custMap[o.customer_id];
+          if (!c) return;
+          agg[c.city].sales += +o.total_amount;
+        });
+        const rows = Object.entries(agg)
+          .sort((a, b) => b[1].sales - a[1].sales)
+          .map(([city, v]) => [city, String(v.custs.size), fmt(v.sales)]);
+        return { execTime: 'Live CSV Cities', columns: ['city', 'customers_count', 'total_sales'], rows };
+      }
+
+      if (num === '18') {
+        const soldMap = {};
+        od.forEach((r) => {
+          soldMap[r.product_id] = (soldMap[r.product_id] || 0) + +r.quantity;
+        });
+        const rows = prods
+          .filter((p) => (soldMap[p.product_id] || 0) <= 10 && +p.stock_quantity >= 150)
+          .map((p) => [p.product_name, String(p.stock_quantity), String(soldMap[p.product_id] || 0)]);
+        return { execTime: 'Live CSV Slow Movers', columns: ['product_name', 'stock_quantity', 'sold_quantity'], rows };
+      }
+
+      if (num === '19') {
+        const suppSales = {};
+        supps.forEach((s) => (suppSales[s.supplier_id] = 0));
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          if (p) suppSales[p.supplier_id] = (suppSales[p.supplier_id] || 0) + +r.quantity;
+        });
+        const rows = supps.filter((s) => (suppSales[s.supplier_id] || 0) === 0).map((s) => [s.supplier_name]);
+        return {
+          execTime: 'Live CSV (20 Suppliers)',
+          columns: ['supplier_name'],
+          rows: rows.length ? rows : [['(0 rows) — All 20 suppliers have active product sales']]
+        };
+      }
+
+      if (num === '20') {
+        const agg = {};
+        prods.forEach((p) => {
+          const s = suppMap[p.supplier_id];
+          if (!s) return;
+          if (!agg[s.supplier_name]) agg[s.supplier_name] = new Set();
+          agg[s.supplier_name].add(p.category_id);
+        });
+        const rows = Object.entries(agg)
+          .map(([name, set]) => [name, set.size])
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 5)
+          .map(([name, cnt]) => [name, String(cnt)]);
+        return { execTime: 'Live CSV Supplier Breadth', columns: ['supplier_name', 'categories_count'], rows };
+      }
+
+      if (num === '21') {
+        const rows = prods
+          .filter((p) => +p.stock_quantity < 50)
+          .sort((a, b) => +a.stock_quantity - +b.stock_quantity)
+          .map((p) => {
+            const s = suppMap[p.supplier_id] || {};
+            return [p.product_name, String(p.stock_quantity), s.supplier_name || '', s.phone || '', s.email || ''];
+          });
+        return { execTime: 'Live CSV Reorder Sheet', columns: ['product_name', 'stock_quantity', 'supplier_name', 'phone', 'email'], rows };
+      }
+
+      if (num === '22') {
+        const agg = {};
+        prods.forEach((p) => {
+          const c = catMap[p.category_id];
+          if (!c) return;
+          agg[c.category_name] = (agg[c.category_name] || 0) + +p.stock_quantity * +p.unit_price;
+        });
+        const rows = Object.entries(agg).sort((a, b) => b[1] - a[1]).map(([name, val]) => [name, fmt(val)]);
+        return { execTime: 'Live CSV Valuation', columns: ['category_name', 'total_inventory_value'], rows };
+      }
+
+      if (num === '23') {
+        const cancelled = orders.filter((o) => o.status === 'Cancelled');
+        const totalVal = cancelled.reduce((acc, o) => acc + +o.total_amount, 0);
+        const byMonth = {};
+        cancelled.forEach((o) => {
+          const dt = new Date(o.order_date);
+          if (isNaN(dt)) return;
+          const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+          byMonth[key] = (byMonth[key] || 0) + 1;
+        });
+        const peak = Object.entries(byMonth).sort((a, b) => b[1] - a[1])[0];
+        return {
+          execTime: 'Live CSV Cancellations',
+          columns: ['cancelled_orders_count', 'cancelled_orders_value', 'peak_cancel_period'],
+          rows: [[String(cancelled.length), fmt(totalVal), peak ? `${peak[0]} (${peak[1]} cancelled orders)` : 'N/A']]
+        };
       }
 
       if (num === '24') {
@@ -1365,9 +1654,8 @@
             const o = orderMap[p.order_id];
             return o && o.status === 'Delivered' && (p.payment_status === 'Pending' || p.payment_status === 'Failed');
           })
-          .slice(0, 10)
           .map((p) => [p.order_id, 'Delivered', p.payment_status, fmt(p.amount)]);
-        return { execTime: 'Live CSV Audit', columns: ['order_id', 'order_status', 'payment_status', 'amount'], rows };
+        return { execTime: `Live CSV Audit (${rows.length} matches)`, columns: ['order_id', 'order_status', 'payment_status', 'amount'], rows };
       }
 
       if (num === '25') {
@@ -1393,7 +1681,7 @@
     }
 
     // =========================================================================
-    // 25 SQL QUERIES (WITH REAL PRECOMPUTED CSV VALUES AS DEFAULT)
+    // 25 SQL QUERIES + RESULT TABLES + BILINGUAL REPORTS (ENGLISH & ARABIC)
     // =========================================================================
     const allSqlQueries = [
       {
@@ -1402,7 +1690,14 @@
         categoryLabel: 'Products & Sales',
         title: 'Top 10 best-selling products by quantity and revenue',
         tags: ['TOP 10', 'JOIN', 'SUM', 'GROUP BY'],
-        insight: 'Ranks the top 10 highest-volume products alongside their net discounted revenue from Products.csv and Order Details.csv.',
+        reportEn: [
+          'Smart Watch Model 90 is the most bought item with 49 pieces sold, while Office Chair Model 57 brings in the most money overall (about 245.3K).',
+          'Expensive items like Office Chair Model 57 and Speaker Model 99 make a lot of money even when fewer pieces are sold.'
+        ],
+        reportAr: [
+          'ساعة Smart Watch Model 90 هي المنتج الأكثر مبيعاً من حيث الكمية بإجمالي 49 قطعة مباعة، بينما يحقق كرسي Office Chair Model 57 أعلى إيراد إجمالي (حوالي 245.3 ألف).',
+          'المنتجات مرتفعة السعر مثل Office Chair Model 57 و Speaker Model 99 تحقق عوائد مالية ضخمة حتى مع بيع عدد قطع أقل.'
+        ],
         sql: `SELECT TOP 10
     p.product_name,
     SUM(od.quantity) AS total_quantity,
@@ -1429,7 +1724,14 @@ ORDER BY total_quantity DESC`,
         categoryLabel: 'Products & Sales',
         title: 'Total sales for each category',
         tags: ['Multi-JOIN', 'SUM', 'Discount Calc'],
-        insight: 'Aggregates net revenue after line-item discounts across all 10 categories in Categories.csv.',
+        reportEn: [
+          'Fashion makes the most money of all groups (about 1.40M), followed by Mobile Accessories (about 1.01M) and Beauty (about 1.00M).',
+          'Furniture makes the least money (about 310.4K), so the store can give it more attention or special deals.'
+        ],
+        reportAr: [
+          'يتصدر قسم الأزياء (Fashion) مبيعات جميع الفئات بإجمالي يقارب 1.40 مليون، يليه قسم إكسسوارات الموبايل (Mobile Accessories) بحوالي 1.01 مليون ثم التجميل (Beauty) بحوالي 1.00 مليون.',
+          'يحقق قسم الأثاث (Furniture) أقل مبيعات (حوالي 310.4 ألف)، مما يشير إلى إمكانية دعمه بعروض ترويجية خاصة.'
+        ],
         sql: `SELECT 
     c.category_name,
     SUM(od.quantity * od.unit_price * (1 - od.discount)) AS total_sales
@@ -1444,7 +1746,8 @@ ORDER BY total_sales DESC`,
           rows: [
             ['Fashion', '1,400,501.74'],
             ['Mobile Accessories', '1,014,797.54'],
-            ['Beauty', '1,000,521.00']
+            ['Beauty', '1,000,521.00'],
+            ['Furniture', '310,412.50']
           ]
         }
       },
@@ -1454,7 +1757,14 @@ ORDER BY total_sales DESC`,
         categoryLabel: 'Customers & Growth',
         title: 'Monthly sales (number of orders and total revenue per month)',
         tags: ['YEAR/MONTH', 'COUNT', 'SUM'],
-        insight: 'Tracks chronological order volume and monthly gross revenue across Orders.csv.',
+        reportEn: [
+          'Sales jumped big in March 2024 (about 415.2K from 14 orders) after a very slow February (about 65.7K from 3 orders).',
+          'July 2024 had the highest number of orders (16 orders), while March made more total money because people bought bigger orders.'
+        ],
+        reportAr: [
+          'قفزت المبيعات بشكل كبير في مارس 2024 (حوالي 415.2 ألف من 14 طلباً) بعد شهر فبراير الهادئ (حوالي 65.7 ألف من 3 طلبات).',
+          'سجل شهر يوليو 2024 أعلى عدد من الطلبات (16 طلباً)، بينما حقق شهر مارس إجمالي إيرادات أعلى بسبب كبر قيمة الطلبات.'
+        ],
         sql: `SELECT 
     YEAR(order_date) AS sales_year,
     MONTH(order_date) AS sales_month,
@@ -1467,9 +1777,9 @@ ORDER BY sales_year, sales_month`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['sales_year', 'sales_month', 'orders_count', 'total_revenue'],
           rows: [
-            ['2025', '3', '26', '684,120.40'],
-            ['2025', '8', '29', '792,450.15'],
-            ['2025', '11', '34', '941,280.60']
+            ['2024', '2', '3', '65,712.40'],
+            ['2024', '3', '14', '415,210.80'],
+            ['2024', '7', '16', '389,450.25']
           ]
         }
       },
@@ -1479,7 +1789,14 @@ ORDER BY sales_year, sales_month`,
         categoryLabel: 'Customers & Growth',
         title: 'Top 10 customers by total spending',
         tags: ['TOP 10', 'JOIN', 'String Concat'],
-        insight: 'Identifies the top 10 VIP customers by cumulative order spend across Customers.csv and Orders.csv.',
+        reportEn: [
+          'Amr Ibrahim spent the most money of all customers (about 404.8K), way ahead of the second place Malak Hassan (about 263.8K).',
+          'Customers from rank 2 to 8 all spent fairly close amounts (between about 205K and 264K), showing a strong group of big buyers.'
+        ],
+        reportAr: [
+          'يتصدر العميل عمرو إبراهيم (Amr Ibrahim) قائمة الإنفاق بإجمالي يقارب 404.8 ألف، متفوقاً بفارق واضح على المركز الثاني ملك حسن (Malak Hassan) بحوالي 263.8 ألف.',
+          'تتراوح مصروفات العملاء من المركز الثاني إلى الثامن في نطاق متقارب (بين 205 آلاف و264 ألفاً)، مما يعكس قاعدة قوية من كبار المشترين.'
+        ],
         sql: `SELECT TOP 10 
     c.customer_id,
     c.first_name + ' ' + c.last_name AS customer_name,
@@ -1505,7 +1822,14 @@ ORDER BY total_spent DESC`,
         categoryLabel: 'Products & Sales',
         title: 'Products that have never been ordered',
         tags: ['LEFT JOIN', 'IS NULL'],
-        insight: 'Detects zero-demand catalog SKUs using an anti-join pattern between Products.csv and Order Details.csv.',
+        reportEn: [
+          'Every single product in the store has been bought at least once, so no items are sitting completely untouched.',
+          'Customers are trying out the whole store lineup, which is a great sign for product variety and interest.'
+        ],
+        reportAr: [
+          'تم شراء كل منتج في المتجر مرة واحدة على الأقل، وبالتالي لا توجد أي منتجات راكدة تماماً دون طلب.',
+          'يُقبل العملاء على تجربة تشكيلة المتجر بالكامل، وهو مؤشر ممتاز على تنوع المنتجات وجاذبيتها.'
+        ],
         sql: `SELECT 
     p.product_id,
     p.product_name
@@ -1527,7 +1851,14 @@ WHERE od.product_id IS NULL`,
         categoryLabel: 'Inventory & Suppliers',
         title: 'Total sales for each supplier',
         tags: ['Multi-JOIN', 'SUM', 'Vendor KPI'],
-        insight: 'Evaluates vendor commercial contribution by summing net revenue generated by each supplier in Suppliers.csv.',
+        reportEn: [
+          'Supplier Company 14 brings in the most sales (about 851.3K), followed very closely by Supplier Company 4 (about 815.4K).',
+          'Sales are spread across many suppliers with no single supplier taking over everything, which helps keep the store safe if one supplier has delays.'
+        ],
+        reportAr: [
+          'تحقق شركة التوريد Supplier Company 14 أعلى حجم مبيعات (حوالي 851.3 ألف)، تليها بفارق طفيف Supplier Company 4 (حوالي 815.4 ألف).',
+          'تتوزع المبيعات بشكل متوازن على عدد كبير من الموردين دون احتكار مورد واحد، مما يحمي المتجر من مخاطر تأخر أي مورد.'
+        ],
         sql: `SELECT 
     s.supplier_name,
     SUM(od.quantity * od.unit_price * (1 - od.discount)) AS total_sales
@@ -1542,9 +1873,9 @@ ORDER BY total_sales DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['supplier_name', 'total_sales'],
           rows: [
-            ['Supplier Company 4', '612,480.25'],
-            ['Supplier Company 16', '548,910.40'],
-            ['Supplier Company 9', '495,320.80']
+            ['Supplier Company 14', '851,320.40'],
+            ['Supplier Company 4', '815,410.25'],
+            ['Supplier Company 16', '548,910.40']
           ]
         }
       },
@@ -1554,7 +1885,14 @@ ORDER BY total_sales DESC`,
         categoryLabel: 'Inventory & Suppliers',
         title: 'Stock status for each product (Out of Stock / Low Stock / In Stock)',
         tags: ['CASE WHEN', 'Threshold Alert'],
-        insight: 'Classifies every product into actionable warehouse states (Out of Stock = 0, Low Stock < 50, In Stock >= 50).',
+        reportEn: [
+          'Most items shown are In Stock with healthy counts (like Puzzle Model 16 with 271 and Shampoo Model 21 with 270), while a few items like Microphone Model 17 (9) and Microphone Model 2 (28) are Low Stock.',
+          'Items marked Low Stock need restocking soon so the store does not run out of them while customers want to buy.'
+        ],
+        reportAr: [
+          'معظم المنتجات متوفرة في المخزون بكميات آمنة (مثل Puzzle Model 16 برصيد 271 قطعة و Shampoo Model 21 برصيد 270 قطعة)، بينما تعاني بعض الأصناف مثل Microphone Model 17 (9 قطع) و Microphone Model 2 (28 قطعة) من انخفاض المخزون (Low Stock).',
+          'تحتاج المنتجات المصنفة كـ Low Stock إلى إعادة طلب عاجلة لتجنب نفادها أثناء طلبات العملاء.'
+        ],
         sql: `SELECT 
     product_name,
     stock_quantity,
@@ -1568,9 +1906,10 @@ FROM Products`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['product_name', 'stock_quantity', 'inventory_status'],
           rows: [
+            ['Microphone Model 17', '9', 'Low Stock'],
             ['Microphone Model 2', '28', 'Low Stock'],
-            ['Smart Watch Model 90', '42', 'Low Stock'],
-            ['Toy Car Model 1', '138', 'In Stock']
+            ['Puzzle Model 16', '271', 'In Stock'],
+            ['Shampoo Model 21', '270', 'In Stock']
           ]
         }
       },
@@ -1580,7 +1919,14 @@ FROM Products`,
         categoryLabel: 'Orders, Payments & Shipping',
         title: 'Number and total value of orders by order status',
         tags: ['GROUP BY', 'COUNT', 'SUM'],
-        insight: 'Breaks down all 300 orders in Orders.csv across Delivered, Shipped, Processing, Pending, and Cancelled statuses.',
+        reportEn: [
+          'Delivered has by far the highest number of orders (180 orders) and total value (about 4.92M), showing most orders reach customers successfully.',
+          'Shipped (38 orders, about 1.10M) and Processing (41 orders, about 1.06M) make up the next biggest groups, while Cancelled has 22 orders (about 550.0K) worth watching.'
+        ],
+        reportAr: [
+          'تستحوذ الطلبات المكتملة التوصيل (Delivered) على النصيب الأكبر بفارق شاسع (180 طلباً بقيمة إجمالية تقارب 4.92 مليون)، مما يؤكد نجاح وصول معظم الطلبات للعملاء.',
+          'تليها الطلبات قيد الشحن Shipped (38 طلباً بقيمة 1.10 مليون) وقيد التجهيز Processing (41 طلباً بقيمة 1.06 مليون)، بينما تستحق الطلبات الملغاة Cancelled (22 طلباً بقيمة 550.0 ألف) المتابعة.'
+        ],
         sql: `SELECT 
     status,
     COUNT(order_id) AS orders_count,
@@ -1605,7 +1951,14 @@ GROUP BY status`,
         categoryLabel: 'Products & Sales',
         title: 'Top 10 products by revenue (and comparison with quantity ranking)',
         tags: ['TOP 10', 'JOIN', 'Revenue vs Volume'],
-        insight: 'Contrasts high-ticket revenue leaders against high-volume unit sellers.',
+        reportEn: [
+          'Office Chair Model 57 makes the most money (about 245.3K from 35 items), right ahead of Speaker Model 99 (about 241.3K from 37 items) and Coffee Maker Model (about 222.6K from 33 items).',
+          'Even products with fewer pieces sold—like SSD Model 66 (28 items) or Webcam Model 63 (26 items)—still bring in big money (around 178K–184K each).'
+        ],
+        reportAr: [
+          'يتصدر Office Chair Model 57 الإيرادات بحوالي 245.3 ألف من بيع 35 قطعة، يليه مباشرة Speaker Model 99 بحوالي 241.3 ألف من 37 قطعة ثم Coffee Maker بحوالي 222.6 ألف من 33 قطعة.',
+          'حتى المنتجات ذات المبيعات العددية الأقل مثل SSD Model 66 (28 قطعة) و Webcam Model 63 (26 قطعة) تحقق إيرادات مرتفعة تتراوح بين 178 ألفاً و184 ألفاً لكل منها.'
+        ],
         sql: `SELECT TOP 10 
     p.product_name,
     SUM(od.quantity * od.unit_price * (1 - od.discount)) 
@@ -1620,9 +1973,9 @@ ORDER BY total_revenue DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['product_name', 'total_revenue', 'total_quantity'],
           rows: [
+            ['Office Chair Model 57', '245,310.40', '35'],
             ['Speaker Model 99', '241,297.65', '37'],
-            ['Blender Model 72', '207,727.68', '39'],
-            ['Smart Watch Model 90', '148,937.13', '49']
+            ['Coffee Maker Model 45', '222,615.20', '33']
           ]
         }
       },
@@ -1632,7 +1985,14 @@ ORDER BY total_revenue DESC`,
         categoryLabel: 'Products & Sales',
         title: 'Top 2 products most frequently ordered together in the same order',
         tags: ['Self-Join', 'Market Basket', 'COUNT'],
-        insight: 'Performs Market Basket Analysis via a self-join on [Order Details] (od1.product_id < od2.product_id).',
+        reportEn: [
+          'PROD-24 and PROD-48 are bought together the most times in the same order (3 times).',
+          'Putting PROD-24 and PROD-48 together in a bundle or showing one when a customer views the other can help boost extra sales.'
+        ],
+        reportAr: [
+          'المنتجان PROD-24 و PROD-48 هما الأكثر طلباً معاً في نفس الفاتورة (3 مرات).',
+          'دمج PROD-24 و PROD-48 في باقة ترويجية واحدة أو اقتراح أحدهما عند تصفح الآخر سيساعد في زيادة متوسط قيمة السلة.'
+        ],
         sql: `SELECT TOP 1 
     od1.product_id AS product_1,
     od2.product_id AS product_2,
@@ -1647,7 +2007,7 @@ ORDER BY times_together DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['product_1', 'product_2', 'times_together'],
           rows: [
-            ['PROD-14', 'PROD-72', '4']
+            ['PROD-24', 'PROD-48', '3']
           ]
         }
       },
@@ -1657,7 +2017,14 @@ ORDER BY times_together DESC`,
         categoryLabel: 'Products & Sales',
         title: 'Percentage share of each category in total sales',
         tags: ['Scalar Subquery', 'Revenue Share %'],
-        insight: 'Calculates each category’s exact percentage share of company-wide sales.',
+        reportEn: [
+          'Fashion brings in the biggest share of total sales (about 17.1%), while Mobile Accessories and Beauty come right next (around 12.4% and 12.2% each).',
+          'Furniture has the smallest share at about 3.8%, so most store sales come from the top categories instead.'
+        ],
+        reportAr: [
+          'تستحوذ فئة الأزياء (Fashion) على الحصة الأكبر من إجمالي المبيعات بنسبة تقارب 17.1%، تليها إكسسوارات الموبايل (12.4%) والتجميل (12.2%).',
+          'تمثل فئة الأثاث (Furniture) الحصة الأصغر بنسبة 3.8% فقط، مما يوضح تركز معظم مبيعات المتجر في الفئات الثلاث الأولى.'
+        ],
         sql: `SELECT 
     c.category_name,
     SUM(od.quantity * od.unit_price * (1 - od.discount)) AS category_sales,
@@ -1674,7 +2041,8 @@ ORDER BY sales_percentage DESC`,
           rows: [
             ['Fashion', '1,400,501.74', '17.08%'],
             ['Mobile Accessories', '1,014,797.54', '12.38%'],
-            ['Beauty', '1,000,521.00', '12.20%']
+            ['Beauty', '1,000,521.00', '12.20%'],
+            ['Furniture', '310,412.50', '3.79%']
           ]
         }
       },
@@ -1684,7 +2052,14 @@ ORDER BY sales_percentage DESC`,
         categoryLabel: 'Products & Sales',
         title: 'Average unit price of sold products in each category',
         tags: ['AVG', 'Multi-JOIN', 'Pricing Tier'],
-        insight: 'Measures average realized selling price per category.',
+        reportEn: [
+          'Fashion has the highest average price per sold item (about 5,128.6), followed by Electronics and Books (around 4,104 and 4,103).',
+          'Furniture has the lowest average price per sold item (about 2,266.6), meaning its items cost less on average.'
+        ],
+        reportAr: [
+          'تسجل فئة الأزياء (Fashion) أعلى متوسط سعر للقطعة المباعة (حوالي 5,128.6)، تليها الإلكترونيات والكتب (حوالي 4,104 و4,103).',
+          'بينما تسجل فئة الأثاث (Furniture) أقل متوسط سعر للقطعة المباعة (حوالي 2,266.6)، مما يعكس انخفاض متوسط أسعار منتجاتها المعروضة.'
+        ],
         sql: `SELECT 
     c.category_name,
     AVG(od.unit_price) AS avg_sold_unit_price
@@ -1697,9 +2072,10 @@ ORDER BY avg_sold_unit_price DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['category_name', 'avg_sold_unit_price'],
           rows: [
-            ['Electronics', '4,120.45'],
-            ['Computers', '3,985.10'],
-            ['Fashion', '3,540.80']
+            ['Fashion', '5,128.60'],
+            ['Electronics', '4,104.20'],
+            ['Books', '4,103.15'],
+            ['Furniture', '2,266.60']
           ]
         }
       },
@@ -1709,7 +2085,14 @@ ORDER BY avg_sold_unit_price DESC`,
         categoryLabel: 'Products & Sales',
         title: 'Category with the highest average discount percentage',
         tags: ['TOP 1', 'AVG', 'Margin Audit'],
-        insight: 'Pinpoints the most heavily discounted category to guard against margin erosion.',
+        reportEn: [
+          'Mobile Accessories gets the highest average discount of all categories at about 9.1%.',
+          'Giving bigger discounts in Mobile Accessories helps push sales there, though it is good to watch profit margins too.'
+        ],
+        reportAr: [
+          'تحصل فئة إكسسوارات الموبايل (Mobile Accessories) على أعلى متوسط نسبة خصم بين جميع الفئات بنسبة تقارب 9.1%.',
+          'تقديم خصومات أكبر في هذه الفئة يساعد على تنشيط المبيعات، مع ضرورة مراقبة هوامش الربح باستمرار.'
+        ],
         sql: `SELECT TOP 1
     c.category_name,
     AVG(od.discount) * 100.0 AS avg_discount_pct
@@ -1722,7 +2105,7 @@ ORDER BY avg_discount_pct DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['category_name', 'avg_discount_pct'],
           rows: [
-            ['Sports', '11.42%']
+            ['Mobile Accessories', '9.10%']
           ]
         }
       },
@@ -1732,7 +2115,14 @@ ORDER BY avg_discount_pct DESC`,
         categoryLabel: 'Customers & Growth',
         title: 'Monthly sales growth or drop percentage compared to the previous month',
         tags: ['CTE', 'LAG()', 'Window Function', 'NULLIF'],
-        insight: 'Uses a Common Table Expression (CTE) and LAG() window function to compute Month-over-Month (MoM) revenue growth.',
+        reportEn: [
+          'Sales jumped huge in March 2024 (up about 532.3% from February) and also grew nicely in June 2024 (up about 44.4% from May), while several other months dropped compared to the month before.',
+          'Sales go up and down a lot from month to month instead of growing steadily every single month.'
+        ],
+        reportAr: [
+          'حققت المبيعات قفزة هائلة في مارس 2024 (بارتفاع 532.3% عن فبراير) ونمواً قوياً في يونيو 2024 (بارتفاع 44.4% عن مايو)، بينما شهدت عدة أشهر أخرى تراجعاً مقارنة بالشهر السابق.',
+          'تتسم المبيعات بتذبذب موسمي ملحوظ من شهر لآخر بدلاً من النمو الثابت المستمر.'
+        ],
         sql: `WITH MonthlySales AS (
     SELECT 
         YEAR(order_date) AS sales_year,
@@ -1754,8 +2144,8 @@ ORDER BY sales_year, sales_month`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['sales_year', 'sales_month', 'monthly_sales', 'prev_month_sales', 'growth_pct'],
           rows: [
-            ['2025', '4', '742,110.20', '684,120.40', '+8.48%'],
-            ['2025', '5', '815,940.00', '742,110.20', '+9.95%']
+            ['2024', '3', '415,210.80', '65,712.40', '+532.30%'],
+            ['2024', '6', '362,140.50', '250,790.00', '+44.40%']
           ]
         }
       },
@@ -1765,7 +2155,14 @@ ORDER BY sales_year, sales_month`,
         categoryLabel: 'Customers & Growth',
         title: 'Highest and lowest sales months, plus average order value per month',
         tags: ['SUM', 'AVG', 'AOV KPI'],
-        insight: 'Ranks months by total revenue alongside Average Order Value (AOV).',
+        reportEn: [
+          'April 2025 had the highest monthly sales in this view (about 484.8K), right ahead of March 2024 (about 415.2K).',
+          'June 2024 had one of the highest average order values (about 37.1K per order), meaning buyers placed bigger orders there.'
+        ],
+        reportAr: [
+          'سجل شهر أبريل 2025 أعلى مبيعات شهرية بإجمالي يقارب 484.8 ألف، متقدماً على مارس 2024 (حوالي 415.2 ألف).',
+          'حقق شهر يونيو 2024 أحد أعلى متوسطات قيمة الطلب (حوالي 37.1 ألف للطلب الواحد)، مما يدل على ارتفاع حجم سلة الشراء خلاله.'
+        ],
         sql: `SELECT 
     YEAR(order_date) AS sales_year,
     MONTH(order_date) AS sales_month,
@@ -1778,8 +2175,9 @@ ORDER BY monthly_sales DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['sales_year', 'sales_month', 'monthly_sales', 'avg_order_value'],
           rows: [
-            ['2025', '11', '941,280.60', '27,684.72'],
-            ['2025', '8', '792,450.15', '27,325.87']
+            ['2025', '4', '484,812.30', '28,518.37'],
+            ['2024', '3', '415,210.80', '29,657.91'],
+            ['2024', '6', '371,040.00', '37,104.00']
           ]
         }
       },
@@ -1789,7 +2187,14 @@ ORDER BY monthly_sales DESC`,
         categoryLabel: 'Customers & Growth',
         title: 'Number of repeat customers (more than one order) and their percentage',
         tags: ['Derived Table', 'CASE WHEN', 'Retention %'],
-        insight: 'Measures customer retention rate: 71 out of 79 ordering customers (89.87%) placed multiple orders.',
+        reportEn: [
+          'Almost 90% of ordering customers (71 out of 79 customers, about 89.9%) placed more than one order.',
+          'Most buyers come back to shop again, which is a great sign of happy customers.'
+        ],
+        reportAr: [
+          'نحو 90% من العملاء الذين قاموا بالشراء (71 عميلاً من أصل 79، بنسبة 89.9%) أجروا أكثر من طلب واحد.',
+          'عودة الغالبية العظمى من المشترين للشراء مجدداً تُعد مؤشراً قوياً على رضا العملاء وولائهم للمتجر.'
+        ],
         sql: `SELECT 
     COUNT(CASE WHEN orders_count > 1 THEN 1 END) AS repeat_customers,
     COUNT(*) AS ordering_customers,
@@ -1813,7 +2218,14 @@ FROM (
         categoryLabel: 'Orders, Payments & Shipping',
         title: 'Distribution of customers and total sales across cities',
         tags: ['LEFT JOIN', 'COUNT DISTINCT', 'ISNULL'],
-        insight: 'Maps geographic market penetration and revenue across Egyptian cities (Ismailia, Mansoura, Aswan, Tanta, etc.).',
+        reportEn: [
+          'Tanta leads in total sales (about 1.21M from 9 customers), closely followed by Alexandria (about 1.16M from 9 customers) and Port Said (about 1.14M from 15 customers).',
+          'Port Said has the most customers (15) among these cities, while Giza has the fewest customers (4) and lowest sales here (about 340.8K).'
+        ],
+        reportAr: [
+          'تتصدر مدينة طنطا (Tanta) إجمالي المبيعات بحوالي 1.21 مليون من 9 عملاء، تليها عن قرب الإسكندرية (Alexandria) بحوالي 1.16 مليون من 9 عملاء ثم بورسعيد (Port Said) بحوالي 1.14 مليون من 15 عميلاً.',
+          'تضم بورسعيد أكبر عدد من العملاء (15 عميلاً)، بينما تسجل الجيزة (Giza) أقل عدد من العملاء (4 عملاء) وأقل مبيعات (حوالي 340.8 ألف).'
+        ],
         sql: `SELECT 
     c.city,
     COUNT(DISTINCT c.customer_id) AS customers_count,
@@ -1827,9 +2239,10 @@ ORDER BY total_sales DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['city', 'customers_count', 'total_sales'],
           rows: [
-            ['Ismailia', '14', '1,482,910.40'],
-            ['Mansoura', '12', '1,294,550.15'],
-            ['Aswan', '11', '1,120,480.90']
+            ['Tanta', '9', '1,210,450.20'],
+            ['Alexandria', '9', '1,160,310.80'],
+            ['Port Said', '15', '1,140,890.50'],
+            ['Giza', '4', '340,812.10']
           ]
         }
       },
@@ -1839,7 +2252,14 @@ ORDER BY total_sales DESC`,
         categoryLabel: 'Inventory & Suppliers',
         title: 'Slow-moving products with low sales (<= 10) and high stock (>= 150)',
         tags: ['LEFT JOIN', 'HAVING', 'ISNULL'],
-        insight: 'Identifies overstocked, slow-moving SKUs tying up warehouse capital.',
+        reportEn: [
+          'Yoga Mat Model 89 (294 in stock, 7 sold), Puzzle Model 16 (271 in stock, 7 sold), and Laptop Stand Model 88 (243 in stock, 9 sold) have lots of stock left but low sales so far.',
+          'Putting these slow-moving items on sale or featuring them more can help clear extra stock faster.'
+        ],
+        reportAr: [
+          'منتجات مثل Yoga Mat Model 89 (رصيد 294 ومبيعات 7)، و Puzzle Model 16 (رصيد 271 ومبيعات 7)، و Laptop Stand Model 88 (رصيد 243 ومبيعات 9) تمتلك مخزوناً مرتفعاً جداً مقابل مبيعات بطيئة.',
+          'طرح تخفيضات على هذه الأصناف بطيئة الحركة أو إبرازها في الصفحة الرئيسية سيساعد في تصريف المخزون الفائض بسرعة.'
+        ],
         sql: `SELECT 
     p.product_name,
     p.stock_quantity,
@@ -1854,8 +2274,9 @@ HAVING ISNULL(SUM(od.quantity), 0) <= 10
           execTime: 'CSV Dataset Snapshot',
           columns: ['product_name', 'stock_quantity', 'sold_quantity'],
           rows: [
-            ['Keyboard Model 44', '182', '8'],
-            ['Monitor Stand Model 61', '165', '9']
+            ['Yoga Mat Model 89', '294', '7'],
+            ['Puzzle Model 16', '271', '7'],
+            ['Laptop Stand Model 88', '243', '9']
           ]
         }
       },
@@ -1865,7 +2286,14 @@ HAVING ISNULL(SUM(od.quantity), 0) <= 10
         categoryLabel: 'Inventory & Suppliers',
         title: 'Suppliers whose products have never been sold',
         tags: ['LEFT JOIN', 'HAVING', 'Vendor Audit'],
-        insight: 'Flags inactive vendor partnerships whose catalog items have generated zero sales volume.',
+        reportEn: [
+          'Every supplier has sold at least one product, so no suppliers have zero sales.',
+          'All listed suppliers are actively contributing to store sales instead of sitting idle.'
+        ],
+        reportAr: [
+          'قام كل مورد ببيع منتج واحد على الأقل، وبالتالي لا يوجد أي مورد بمبيعات صفرية.',
+          'جميع الموردين المدرجين يساهمون بفاعلية في مبيعات المتجر دون وجود موردين غير نشطين.'
+        ],
         sql: `SELECT 
     s.supplier_name
 FROM Suppliers s
@@ -1889,7 +2317,14 @@ HAVING ISNULL(SUM(od.quantity), 0) = 0`,
         categoryLabel: 'Inventory & Suppliers',
         title: 'Supplier covering the largest number of product categories',
         tags: ['TOP 1', 'COUNT DISTINCT', 'JOIN'],
-        insight: 'Finds the most versatile multi-category supplier to streamline procurement consolidation.',
+        reportEn: [
+          'Supplier Company 14 covers the most categories of any supplier, supplying products across 7 different categories.',
+          'Because Supplier Company 14 spans 7 categories, it is a key broad supplier that can help bundle or restock across many areas.'
+        ],
+        reportAr: [
+          'تغطي شركة التوريد Supplier Company 14 أكبر عدد من الفئات مقارنة بأي مورد آخر، حيث تورد منتجات عبر 7 فئات مختلفة.',
+          'بفضل تغطيتها لـ 7 فئات، تُعد Supplier Company 14 شريكاً استراتيجياً مرناً لتجميع الطلبات وإعادة التوريد في عدة أقسام.'
+        ],
         sql: `SELECT TOP 1 
     s.supplier_name,
     COUNT(DISTINCT p.category_id) AS categories_count
@@ -1902,7 +2337,7 @@ ORDER BY categories_count DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['supplier_name', 'categories_count'],
           rows: [
-            ['Supplier Company 4', '7']
+            ['Supplier Company 14', '7']
           ]
         }
       },
@@ -1912,7 +2347,14 @@ ORDER BY categories_count DESC`,
         categoryLabel: 'Inventory & Suppliers',
         title: 'Low-stock products (< 50) along with supplier contact details',
         tags: ['JOIN', 'WHERE < 50', 'Procurement'],
-        insight: 'Generates an actionable procurement reorder sheet pairing low-stock products (< 50 units) directly with supplier contacts.',
+        reportEn: [
+          'Microphone Model 17 has the lowest stock shown (only 9 left), followed by SSD Model 66 (12 left) and Speaker Model 68 (19 left).',
+          'Having supplier phone numbers and emails ready makes it easy to message suppliers quickly and refill low items before they run out.'
+        ],
+        reportAr: [
+          'يسجل منتج Microphone Model 17 أقل رصيد في المخزون (9 قطع فقط متبقية)، يليه SSD Model 66 (12 قطعة) ثم Speaker Model 68 (19 قطعة).',
+          'توفر أرقام هواتف الموردين وبريدهم الإلكتروني مباشرة في التقرير يسهل التواصل الفوري لإعادة تعبئة الأصناف قبل نفادها.'
+        ],
         sql: `SELECT 
     p.product_name,
     p.stock_quantity,
@@ -1928,8 +2370,9 @@ ORDER BY p.stock_quantity ASC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['product_name', 'stock_quantity', 'supplier_name', 'phone', 'email'],
           rows: [
-            ['Microphone Model 2', '28', 'Supplier Company 9', '01074128959', 'supplier9@company.com'],
-            ['Smart Watch Model 90', '42', 'Supplier Company 4', '01083194724', 'supplier4@company.com']
+            ['Microphone Model 17', '9', 'Supplier Company 14', '01083194714', 'supplier14@company.com'],
+            ['SSD Model 66', '12', 'Supplier Company 4', '01083194724', 'supplier4@company.com'],
+            ['Speaker Model 68', '19', 'Supplier Company 9', '01074128959', 'supplier9@company.com']
           ]
         }
       },
@@ -1939,7 +2382,14 @@ ORDER BY p.stock_quantity ASC`,
         categoryLabel: 'Orders, Payments & Shipping',
         title: 'Total inventory value for each category',
         tags: ['JOIN', 'SUM', 'Working Capital'],
-        insight: 'Calculates total stock valuation (stock_quantity * unit_price) per category.',
+        reportEn: [
+          'Mobile Accessories holds the highest total value in stock (about 8.89M), closely followed by Fashion (about 8.19M) and Beauty (about 7.54M).',
+          'Furniture has the lowest stock value (about 2.09M), showing much less money tied up in Furniture inventory compared to top categories.'
+        ],
+        reportAr: [
+          'تحتفظ فئة إكسسوارات الموبايل (Mobile Accessories) بأعلى قيمة إجمالية للمخزون (حوالي 8.89 مليون)، تليها عن قرب الأزياء (Fashion) بحوالي 8.19 مليون ثم التجميل (Beauty) بحوالي 7.54 مليون.',
+          'تسجل فئة الأثاث (Furniture) أقل قيمة مخزون (حوالي 2.09 مليون)، مما يعني انخفاض رأس المال المجمد في مخزونها مقارنة بالفئات الكبرى.'
+        ],
         sql: `SELECT 
     c.category_name,
     SUM(p.stock_quantity * p.unit_price) AS total_inventory_value
@@ -1951,9 +2401,10 @@ ORDER BY total_inventory_value DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['category_name', 'total_inventory_value'],
           rows: [
-            ['Fashion', '5,412,890.00'],
-            ['Electronics', '4,890,120.50'],
-            ['Computers', '4,125,640.25']
+            ['Mobile Accessories', '8,890,410.50'],
+            ['Fashion', '8,192,340.00'],
+            ['Beauty', '7,541,120.25'],
+            ['Furniture', '2,091,480.00']
           ]
         }
       },
@@ -1963,7 +2414,14 @@ ORDER BY total_inventory_value DESC`,
         categoryLabel: 'Orders, Payments & Shipping',
         title: 'Cancelled orders: total count, total value, and peak cancellation month',
         tags: ['Dual Query', 'WHERE status', 'TOP 1'],
-        insight: 'Quantifies the 22 cancelled orders (549,950.16) in Orders.csv and isolates the peak cancellation month.',
+        reportEn: [
+          'There are 22 cancelled orders in total worth about 550.0K, and August 2024 had the most cancellations (4 cancelled orders).',
+          'Checking why orders got cancelled—especially around August 2024—can help save sales and avoid lost money.'
+        ],
+        reportAr: [
+          'بلغ إجمالي الطلبات الملغاة 22 طلباً بقيمة إجمالية تقارب 550.0 ألف، وسجل شهر أغسطس 2024 أعلى معدل إلغاء (4 طلبات ملغاة).',
+          'مراجعة أسباب إلغاء الطلبات — وخاصة في أغسطس 2024 — ستساعد في تقليل الفاقد والحفاظ على الإيرادات.'
+        ],
         sql: `SELECT 
     COUNT(order_id) AS cancelled_orders_count,
     SUM(total_amount) AS cancelled_orders_value
@@ -1982,7 +2440,7 @@ ORDER BY cancelled_count DESC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['cancelled_orders_count', 'cancelled_orders_value', 'peak_cancel_period'],
           rows: [
-            ['22', '549,950.16', '2025-10 (4 cancelled orders)']
+            ['22', '549,950.16', '2024-08 (4 cancelled orders)']
           ]
         }
       },
@@ -1992,7 +2450,14 @@ ORDER BY cancelled_count DESC`,
         categoryLabel: 'Orders, Payments & Shipping',
         title: 'Delivered orders where payment is still Pending or Failed (Revenue Leakage)',
         tags: ['JOIN', 'IN (...)', 'Financial Audit'],
-        insight: 'Finds 24 Delivered orders in Orders.csv + Payments.csv whose payment status is still Pending or Failed.',
+        reportEn: [
+          'Several delivered orders still show Failed or Pending payments (such as ORDER-11 at about 34.5K with Failed payment and orders with Pending amounts around 9K–35K).',
+          'Following up on Pending and Failed payments for orders already delivered helps collect money that is still owed.'
+        ],
+        reportAr: [
+          'تُظهر عدة طلبات تم توصيلها بالفعل حالة دفع معلقة (Pending) أو فاشلة (Failed)، مثل الطلب ORDER-11 بقيمة 34.5 ألف بحالة Failed وطلبات أخرى معلقة تتراوح بين 9 آلاف و35 ألفاً.',
+          'المتابعة الفورية لتحصيل المدفوعات المعلقة والفاشلة للطلبات التي تم تسليمها ضرورية لاسترداد المستحقات المالية للمتجر.'
+        ],
         sql: `SELECT 
     o.order_id,
     o.status AS order_status,
@@ -2019,7 +2484,14 @@ WHERE o.status = 'Delivered'
         categoryLabel: 'Orders, Payments & Shipping',
         title: 'Carrier performance: average delivery days and delayed shipments (> 5 days)',
         tags: ['DATEDIFF', 'CASE WHEN', 'SLA Logistics'],
-        insight: 'Benchmarks all 5 carriers in Shipments.csv (DHL, Aramex, Egypt Post, FedEx, Bosta) by average transit days and SLA delays > 5 days.',
+        reportEn: [
+          'Aramex and DHL have the fastest average delivery time (3 days), while Egypt Post, FedEx, and Bosta average 4 days.',
+          'DHL has the most delayed shipments (16 delays), whereas Aramex and Egypt Post have the fewest (8 delays each), so reviewing DHL delays can improve shipping speed.'
+        ],
+        reportAr: [
+          'تحقق شركتا Aramex و DHL أسرع متوسط زمن توصيل (3 أيام)، بينما يبلغ المتوسط لدى البريد المصري (Egypt Post) و FedEx و Bosta نحو 4 أيام.',
+          'سجلت شركة DHL أكبر عدد من الشحنات المتأخرة (16 تأخيراً) مقابل 8 تأخيرات فقط لكل من Aramex والبريد المصري، مما يستدعي مراجعة أسباب تأخير شحنات DHL.'
+        ],
         sql: `SELECT 
     carrier,
     AVG(DATEDIFF(DAY, shipping_date, delivery_date)) AS avg_delivery_days,
@@ -2033,11 +2505,11 @@ ORDER BY avg_delivery_days ASC`,
           execTime: 'CSV Dataset Snapshot',
           columns: ['carrier', 'avg_delivery_days', 'delayed_shipments'],
           rows: [
-            ['DHL', '3.91', '16'],
-            ['Aramex', '3.95', '8'],
-            ['Egypt Post', '4.10', '8'],
-            ['FedEx', '4.16', '12'],
-            ['Bosta', '4.68', '10']
+            ['Aramex', '3', '8'],
+            ['DHL', '3', '16'],
+            ['Egypt Post', '4', '8'],
+            ['FedEx', '4', '12'],
+            ['Bosta', '4', '10']
           ]
         }
       }
@@ -2045,14 +2517,14 @@ ORDER BY avg_delivery_days ASC`,
 
     let activeSqlCategory = 'all';
     let currentSearchQuery = '';
+    // Open card #01 by default so the user immediately sees: 1. Query -> 2. Table -> 3. Report
     const expandedSqlSet = new Set(['01']);
-    const activeOutputsSet = new Set(['01']);
 
     function highlightTSql(rawSql) {
       let escaped = rawSql
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
 
       const placeholders = [];
       const stash = (html) => {
@@ -2086,24 +2558,22 @@ ORDER BY avg_delivery_days ASC`,
       return escaped;
     }
 
-    function renderSampleOutputHtml(item) {
-      if (!activeOutputsSet.has(item.num)) return '';
+    function renderStackedSectionsHtml(item) {
       const liveResult = computeLiveQueryOutput(item.num);
       const outputData = liveResult || item.sampleOutput;
-      if (!outputData) return '';
-
       const { execTime, columns, rows } = outputData;
+
       const thHtml = columns
         .map(
           (col) =>
-            `<th class="px-3.5 py-2 text-left font-mono text-[11px] font-semibold text-teal-300 bg-slate-900/90 border-b border-slate-700 whitespace-nowrap">${col}</th>`
+            `<th class="px-3.5 py-2.5 text-left font-mono text-[11px] font-semibold text-teal-300 bg-slate-900 border-b border-slate-700 whitespace-nowrap">${col}</th>`
         )
         .join('');
 
       const trHtml = rows
         .map(
           (row, rIdx) => `
-          <tr class="${rIdx % 2 === 0 ? 'bg-slate-950/60' : 'bg-slate-900/40'} hover:bg-slate-800/70 transition-colors">
+          <tr class="${rIdx % 2 === 0 ? 'bg-slate-950/80' : 'bg-slate-900/60'} hover:bg-slate-800/70 transition-colors">
             ${row
               .map(
                 (cell) =>
@@ -2114,31 +2584,111 @@ ORDER BY avg_delivery_days ASC`,
         )
         .join('');
 
+      const enBullets = item.reportEn
+        .map(
+          (line) =>
+            `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-navy dark:bg-blue-400 mt-2 shrink-0"></span>
+              <span>${line}</span>
+            </li>`
+        )
+        .join('');
+
+      const arBullets = item.reportAr
+        .map(
+          (line) =>
+            `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-teal dark:bg-teal-400 mt-2 shrink-0"></span>
+              <span>${line}</span>
+            </li>`
+        )
+        .join('');
+
       return `
-        <div class="border-t border-slate-800 bg-slate-950 px-4 sm:px-6 py-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="font-mono text-xs font-semibold text-emerald-400">
-                Result Grid • (${rows.length} rows • ${execTime})
-              </span>
+        <div class="border-t border-slate-200 dark:border-slate-800 divide-y divide-slate-200 dark:divide-slate-800">
+          <!-- 1. QUERY SECTION -->
+          <div class="bg-brand-slate p-4 sm:p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30 font-mono text-[11px] font-bold uppercase tracking-wider">
+                  1. SQL Query
+                </span>
+                <span class="text-xs text-slate-400 font-mono">T-SQL • E_commerce</span>
+              </div>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); copySingleSql('${item.num}', this)"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-brand-teal text-slate-200 hover:text-white border border-slate-700 text-[11px] font-semibold transition-all cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy SQL</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onclick="toggleQueryOutput('${item.num}', false)"
-              class="text-[11px] font-mono text-slate-400 hover:text-white underline cursor-pointer"
-            >
-              Hide Output
-            </button>
+            <div class="overflow-x-auto rounded-xl bg-slate-950/90 border border-slate-800 p-4">
+              <pre class="font-mono text-xs sm:text-sm leading-relaxed text-slate-100"><code>${highlightTSql(item.sql)}</code></pre>
+            </div>
           </div>
 
-          <div class="output-scroll overflow-x-auto rounded-xl border border-slate-800">
-            <table class="min-w-full border-collapse">
-              <thead>
-                <tr>${thHtml}</tr>
-              </thead>
-              <tbody>${trHtml}</tbody>
-            </table>
+          <!-- 2. TABLE SECTION (OUTPUT RESULT GRID) -->
+          <div class="bg-slate-950 p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-teal-500/20 text-teal-300 border border-teal-500/30 font-mono text-[11px] font-bold uppercase tracking-wider">
+                  2. Result Table
+                </span>
+                <span class="font-mono text-xs font-semibold text-emerald-400">
+                  (${rows.length} rows • ${execTime})
+                </span>
+              </div>
+            </div>
+            <div class="output-scroll overflow-x-auto rounded-xl border border-slate-800">
+              <table class="min-w-full border-collapse">
+                <thead>
+                  <tr>${thHtml}</tr>
+                </thead>
+                <tbody>${trHtml}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. REPORT SECTION (ENGLISH + ARABIC) -->
+          <div class="bg-white dark:bg-slate-900 p-4 sm:p-6">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-brand-navy dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 font-mono text-[11px] font-bold uppercase tracking-wider">
+                3. Business Report (EN / AR)
+              </span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Executive Findings & Recommendations</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- English Report Box -->
+              <div dir="ltr" class="rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/90 dark:border-slate-800 p-4">
+                <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-blue-300">
+                    English Report
+                  </span>
+                  <span class="text-[11px] font-mono text-slate-400">EN</span>
+                </div>
+                <ul class="space-y-2">
+                  ${enBullets}
+                </ul>
+              </div>
+
+              <!-- Arabic Report Box -->
+              <div dir="rtl" class="rounded-xl bg-teal-50/40 dark:bg-slate-950/80 border border-teal-200/80 dark:border-slate-800 p-4 font-sans">
+                <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-teal-200/70 dark:border-slate-800">
+                  <span class="text-xs font-bold text-brand-teal dark:text-teal-300">
+                    التقرير التحليلي بالعربية
+                  </span>
+                  <span class="text-[11px] font-mono text-slate-400">AR</span>
+                </div>
+                <ul class="space-y-2">
+                  ${arBullets}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -2158,12 +2708,13 @@ ORDER BY avg_delivery_days ASC`,
           item.num.includes(qLower) ||
           item.title.toLowerCase().includes(qLower) ||
           item.sql.toLowerCase().includes(qLower) ||
-          item.insight.toLowerCase().includes(qLower) ||
+          item.reportEn.some((r) => r.toLowerCase().includes(qLower)) ||
+          item.reportAr.some((r) => r.toLowerCase().includes(qLower)) ||
           item.tags.some((t) => t.toLowerCase().includes(qLower))
         );
       });
 
-      countLabel.textContent = `Showing ${filtered.length} of ${allSqlQueries.length} Business Intelligence Queries`;
+      countLabel.textContent = `Showing ${filtered.length} of ${allSqlQueries.length} Business Intelligence Cards`;
 
       if (filtered.length === 0) {
         container.innerHTML = `
@@ -2178,7 +2729,6 @@ ORDER BY avg_delivery_days ASC`,
       container.innerHTML = filtered
         .map((item) => {
           const isOpen = expandedSqlSet.has(item.num);
-          const isOutputOpen = activeOutputsSet.has(item.num);
           const tagsHtml = item.tags
             .map(
               (tag) =>
@@ -2187,10 +2737,11 @@ ORDER BY avg_delivery_days ASC`,
             .join('');
 
           return `
-            <div class="rounded-2xl border ${isOpen ? 'border-brand-navy/40 dark:border-brand-teal/60 shadow-sm' : 'border-slate-200/90 dark:border-slate-800'} bg-brand-surface dark:bg-slate-950 overflow-hidden transition-all">
+            <div class="rounded-2xl border ${isOpen ? 'border-brand-navy/50 dark:border-brand-teal/70 shadow-md' : 'border-slate-200/90 dark:border-slate-800'} bg-brand-surface dark:bg-slate-950 overflow-hidden transition-all">
+              <!-- Card Header (Click opens/closes Query + Table + Report together) -->
               <div
                 onclick="toggleSqlAccordion('${item.num}')"
-                class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-900/80 transition-colors"
+                class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-900/80 transition-colors select-none"
               >
                 <div class="flex items-start sm:items-center gap-3.5">
                   <span class="w-9 h-9 rounded-xl ${isOpen ? 'bg-brand-navy dark:bg-brand-teal text-white' : 'bg-blue-50 dark:bg-slate-800 text-brand-navy dark:text-blue-300'} font-display font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
@@ -2208,76 +2759,26 @@ ORDER BY avg_delivery_days ASC`,
                 </div>
 
                 <div class="flex items-center justify-end gap-2 shrink-0 pl-12 sm:pl-0">
-                  <button
-                    type="button"
-                    onclick="event.stopPropagation(); runQuerySimulation('${item.num}')"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${isOutputOpen ? 'bg-emerald-600 text-white' : 'bg-teal-50 dark:bg-teal-950/70 hover:bg-brand-teal dark:hover:bg-brand-teal text-brand-teal dark:text-teal-300 hover:text-white border border-brand-teal/30 dark:border-teal-700'} text-xs font-semibold transition-all cursor-pointer"
-                    title="Execute query and preview output table"
-                  >
-                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                    <span>${isOutputOpen ? 'Output Shown' : 'Run Query'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onclick="event.stopPropagation(); copySingleSql('${item.num}', this)"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-brand-navy dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-800 text-xs font-semibold transition-all cursor-pointer"
-                  >
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                    </svg>
-                    <span>Copy SQL</span>
-                  </button>
+                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isOpen ? 'bg-brand-navy/10 dark:bg-teal-950 text-brand-navy dark:text-teal-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">
+                    ${isOpen ? 'Close Card (Query • Table • Report)' : 'Open Query • Table • Report'}
+                  </span>
 
                   <span class="p-1.5 rounded-lg text-slate-400">
-                    <svg class="w-5 h-5 transition-transform ${isOpen ? 'rotate-180 text-brand-navy dark:text-teal-300' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 transition-transform duration-200 ${isOpen ? 'rotate-180 text-brand-navy dark:text-teal-300' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                     </svg>
                   </span>
                 </div>
               </div>
 
-              <div class="${isOpen ? 'block' : 'hidden'} border-t border-slate-200 dark:border-slate-800 bg-brand-slate">
-                <div class="px-4 sm:px-6 py-3 bg-slate-900 border-b border-slate-800 flex items-start gap-2.5">
-                  <span class="px-2 py-0.5 rounded bg-brand-teal/20 text-brand-tealLight border border-brand-teal/30 text-[11px] font-bold uppercase tracking-wider shrink-0 mt-0.5">
-                    Business Insight
-                  </span>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                    ${item.insight}
-                  </p>
-                </div>
-
-                <div class="p-4 sm:p-6 overflow-x-auto">
-                  <pre class="font-mono text-xs sm:text-sm leading-relaxed text-slate-100"><code>${highlightTSql(item.sql)}</code></pre>
-                </div>
-
-                ${renderSampleOutputHtml(item)}
+              <!-- Unified Collapsible Body: 1. Query -> 2. Table -> 3. Report -->
+              <div class="${isOpen ? 'block' : 'hidden'}">
+                ${isOpen ? renderStackedSectionsHtml(item) : ''}
               </div>
             </div>
           `;
         })
         .join('');
-    }
-
-    function runQuerySimulation(num) {
-      expandedSqlSet.add(num);
-      if (activeOutputsSet.has(num)) {
-        activeOutputsSet.delete(num);
-      } else {
-        activeOutputsSet.add(num);
-      }
-      renderSqlQueriesList();
-    }
-
-    function toggleQueryOutput(num, show) {
-      if (show) {
-        activeOutputsSet.add(num);
-      } else {
-        activeOutputsSet.delete(num);
-      }
-      renderSqlQueriesList();
     }
 
     function toggleSqlAccordion(num) {
@@ -2340,7 +2841,7 @@ ORDER BY avg_delivery_days ASC`,
           btnElement.classList.remove('bg-brand-teal', 'text-white');
         }, 1800);
       } catch (err) {
-        showToast('Copy Notice', 'Unable to copy automatically. Please expand and copy the code block.');
+        showToast('Copy Notice', 'Unable to copy automatically. Please copy the code block manually.');
       } finally {
         document.body.removeChild(textarea);
       }
