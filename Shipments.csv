@@ -1,0 +1,301 @@
+﻿shipment_id,order_id,shipping_date,delivery_date,carrier,shipping_address,shipment_status
+SHIP-1,ORDER-1,3/15/2025 0:00,3/20/2025,Aramex,"151 Building, Ismailia, Egypt",Delivered
+SHIP-2,ORDER-2,11/18/2025 0:00,11/21/2025,Egypt Post,"95 Street, Mansoura, Egypt",Delivered
+SHIP-3,ORDER-3,8/22/2024 0:00,8/25/2024,DHL,"2 Street, Giza, Egypt",Delivered
+SHIP-4,ORDER-4,11/7/2025 0:00,11/14/2025,Egypt Post,"153 Street, Cairo, Egypt",Delivered
+SHIP-5,ORDER-5,6/15/2024 0:00,6/19/2024,Egypt Post,"171 Road, Cairo, Egypt",Delivered
+SHIP-6,ORDER-6,2/12/2025 0:00,2/17/2025,Bosta,"129 Building, Mahalla, Egypt",Delivered
+SHIP-7,ORDER-7,2/13/2025 0:00,2/15/2025,Egypt Post,"118 Building, Mahalla, Egypt",Delivered
+SHIP-8,ORDER-8,3/28/2025 0:00,,Egypt Post,"50 Road, Mahalla, Egypt",In Transit
+SHIP-9,ORDER-9,9/3/2024 0:00,,DHL,"161 Road, Giza, Egypt",Returned
+SHIP-10,ORDER-10,3/11/2024 0:00,,Aramex,"158 Building, Ismailia, Egypt",Preparing
+SHIP-11,ORDER-11,4/21/2025 0:00,4/27/2025,Aramex,"130 Building, Giza, Egypt",Delivered
+SHIP-12,ORDER-12,9/13/2024 0:00,9/14/2024,DHL,"25 Building, Aswan, Egypt",Delivered
+SHIP-13,ORDER-13,9/19/2024 0:00,,Bosta,"153 Building, Alexandria, Egypt",In Transit
+SHIP-14,ORDER-14,7/28/2025 0:00,7/31/2025,FedEx,"50 Street, Giza, Egypt",Delivered
+SHIP-15,ORDER-15,3/22/2024 0:00,3/29/2024,Egypt Post,"43 Building, Port Said, Egypt",Delivered
+SHIP-16,ORDER-16,2/28/2025 0:00,,Bosta,"95 Building, Zagazig, Egypt",Preparing
+SHIP-17,ORDER-17,4/22/2025 0:00,,Aramex,"183 Building, Alexandria, Egypt",Preparing
+SHIP-18,ORDER-18,3/27/2024 0:00,3/30/2024,Bosta,"8 Road, Alexandria, Egypt",Delivered
+SHIP-19,ORDER-19,3/26/2026 0:00,,Egypt Post,"136 Road, Alexandria, Egypt",Preparing
+SHIP-20,ORDER-20,9/2/2024 0:00,9/5/2024,FedEx,"1 Building, Mahalla, Egypt",Delivered
+SHIP-21,ORDER-21,8/11/2025 0:00,8/14/2025,DHL,"192 Street, Mahalla, Egypt",Delivered
+SHIP-22,ORDER-22,12/23/2024 0:00,12/29/2024,FedEx,"162 Street, Giza, Egypt",Delivered
+SHIP-23,ORDER-23,1/6/2026 0:00,1/7/2026,Bosta,"74 Road, Cairo, Egypt",Delivered
+SHIP-24,ORDER-24,10/7/2024 0:00,10/13/2024,FedEx,"21 Road, Zagazig, Egypt",Delivered
+SHIP-25,ORDER-25,7/13/2025 0:00,7/19/2025,DHL,"158 Road, Mansoura, Egypt",Delivered
+SHIP-26,ORDER-26,3/20/2024 0:00,3/23/2024,FedEx,"146 Street, Zagazig, Egypt",Delivered
+SHIP-27,ORDER-27,11/28/2025 0:00,12/2/2025,Egypt Post,"100 Building, Alexandria, Egypt",Delivered
+SHIP-28,ORDER-28,3/8/2026 0:00,3/9/2026,DHL,"171 Road, Alexandria, Egypt",Delivered
+SHIP-29,ORDER-29,7/12/2025 0:00,7/17/2025,Egypt Post,"95 Road, Ismailia, Egypt",Delivered
+SHIP-30,ORDER-30,9/19/2025 0:00,9/23/2025,FedEx,"175 Building, Mahalla, Egypt",Delivered
+SHIP-31,ORDER-31,6/20/2026 0:00,6/23/2026,Egypt Post,"73 Street, Mansoura, Egypt",Delivered
+SHIP-32,ORDER-32,10/17/2025 0:00,,DHL,"145 Street, Cairo, Egypt",In Transit
+SHIP-33,ORDER-33,2/18/2024 0:00,2/25/2024,FedEx,"77 Road, Alexandria, Egypt",Delivered
+SHIP-34,ORDER-34,6/15/2024 0:00,6/16/2024,DHL,"62 Road, Alexandria, Egypt",Delivered
+SHIP-35,ORDER-35,4/10/2025 0:00,4/14/2025,FedEx,"79 Road, Cairo, Egypt",Delivered
+SHIP-36,ORDER-36,8/29/2026 0:00,,Bosta,"68 Building, Mahalla, Egypt",Preparing
+SHIP-37,ORDER-37,1/12/2025 0:00,,Egypt Post,"175 Building, Alexandria, Egypt",In Transit
+SHIP-38,ORDER-38,9/27/2026 0:00,10/3/2026,DHL,"122 Building, Port Said, Egypt",Delivered
+SHIP-39,ORDER-39,9/13/2025 0:00,9/16/2025,DHL,"173 Street, Aswan, Egypt",Delivered
+SHIP-40,ORDER-40,11/16/2024 0:00,,FedEx,"38 Building, Tanta, Egypt",In Transit
+SHIP-41,ORDER-41,8/13/2025 0:00,,Aramex,"181 Street, Ismailia, Egypt",In Transit
+SHIP-42,ORDER-42,7/30/2025 0:00,8/2/2025,Egypt Post,"77 Street, Mansoura, Egypt",Delivered
+SHIP-43,ORDER-43,12/26/2025 0:00,,FedEx,"89 Street, Mansoura, Egypt",In Transit
+SHIP-44,ORDER-44,10/26/2024 0:00,,Bosta,"63 Street, Ismailia, Egypt",In Transit
+SHIP-45,ORDER-45,10/18/2025 0:00,10/21/2025,DHL,"166 Street, Alexandria, Egypt",Delivered
+SHIP-46,ORDER-46,8/26/2024 0:00,8/29/2024,DHL,"117 Building, Ismailia, Egypt",Delivered
+SHIP-47,ORDER-47,5/21/2025 0:00,,DHL,"76 Building, Tanta, Egypt",In Transit
+SHIP-48,ORDER-48,9/19/2025 0:00,9/20/2025,DHL,"99 Street, Port Said, Egypt",Delivered
+SHIP-49,ORDER-49,9/8/2026 0:00,9/14/2026,DHL,"177 Street, Mansoura, Egypt",Delivered
+SHIP-50,ORDER-50,9/23/2025 0:00,,Bosta,"175 Building, Alexandria, Egypt",Preparing
+SHIP-51,ORDER-51,4/6/2025 0:00,,Aramex,"175 Street, Zagazig, Egypt",Preparing
+SHIP-52,ORDER-52,4/4/2024 0:00,4/10/2024,Bosta,"149 Street, Cairo, Egypt",Delivered
+SHIP-53,ORDER-53,12/22/2024 0:00,12/26/2024,Aramex,"175 Building, Ismailia, Egypt",Delivered
+SHIP-54,ORDER-54,11/5/2025 0:00,11/9/2025,Egypt Post,"98 Street, Tanta, Egypt",Delivered
+SHIP-55,ORDER-55,12/21/2024 0:00,12/25/2024,Egypt Post,"173 Building, Cairo, Egypt",Delivered
+SHIP-56,ORDER-56,2/2/2026 0:00,,DHL,"148 Building, Mahalla, Egypt",Returned
+SHIP-57,ORDER-57,11/8/2024 0:00,11/14/2024,FedEx,"135 Road, Aswan, Egypt",Delivered
+SHIP-58,ORDER-58,6/6/2024 0:00,,Egypt Post,"35 Road, Tanta, Egypt",Cancelled
+SHIP-59,ORDER-59,7/28/2024 0:00,,Bosta,"195 Building, Ismailia, Egypt",In Transit
+SHIP-60,ORDER-60,5/7/2025 0:00,,FedEx,"62 Building, Mahalla, Egypt",In Transit
+SHIP-61,ORDER-61,1/28/2025 0:00,1/29/2025,Egypt Post,"57 Building, Giza, Egypt",Delivered
+SHIP-62,ORDER-62,9/27/2024 0:00,,DHL,"196 Road, Port Said, Egypt",In Transit
+SHIP-63,ORDER-63,6/22/2024 0:00,,FedEx,"36 Building, Tanta, Egypt",In Transit
+SHIP-64,ORDER-64,12/28/2025 0:00,1/2/2026,DHL,"5 Building, Aswan, Egypt",Delivered
+SHIP-65,ORDER-65,4/23/2024 0:00,4/27/2024,Egypt Post,"63 Building, Tanta, Egypt",Delivered
+SHIP-66,ORDER-66,12/5/2025 0:00,12/11/2025,DHL,"145 Street, Ismailia, Egypt",Delivered
+SHIP-67,ORDER-67,8/24/2024 0:00,,Bosta,"151 Street, Aswan, Egypt",Preparing
+SHIP-68,ORDER-68,11/3/2024 0:00,,Aramex,"112 Street, Alexandria, Egypt",Cancelled
+SHIP-69,ORDER-69,9/13/2025 0:00,9/19/2025,Egypt Post,"170 Road, Alexandria, Egypt",Delivered
+SHIP-70,ORDER-70,11/1/2024 0:00,11/5/2024,DHL,"195 Road, Alexandria, Egypt",Delivered
+SHIP-71,ORDER-71,4/3/2024 0:00,,Aramex,"75 Road, Aswan, Egypt",Preparing
+SHIP-72,ORDER-72,1/16/2026 0:00,1/19/2026,FedEx,"77 Road, Alexandria, Egypt",Delivered
+SHIP-73,ORDER-73,9/17/2024 0:00,9/21/2024,DHL,"111 Building, Zagazig, Egypt",Delivered
+SHIP-74,ORDER-74,11/7/2024 0:00,11/10/2024,Aramex,"145 Street, Zagazig, Egypt",Delivered
+SHIP-75,ORDER-75,7/6/2024 0:00,7/12/2024,Bosta,"184 Road, Aswan, Egypt",Delivered
+SHIP-76,ORDER-76,4/7/2025 0:00,4/9/2025,Egypt Post,"12 Building, Aswan, Egypt",Delivered
+SHIP-77,ORDER-77,9/20/2026 0:00,9/26/2026,Egypt Post,"39 Road, Cairo, Egypt",Delivered
+SHIP-78,ORDER-78,4/21/2024 0:00,4/24/2024,Aramex,"77 Street, Alexandria, Egypt",Delivered
+SHIP-79,ORDER-79,5/23/2026 0:00,5/29/2026,Bosta,"48 Building, Aswan, Egypt",Delivered
+SHIP-80,ORDER-80,2/4/2024 0:00,,Bosta,"94 Road, Tanta, Egypt",Preparing
+SHIP-81,ORDER-81,4/28/2024 0:00,5/5/2024,DHL,"158 Building, Alexandria, Egypt",Delivered
+SHIP-82,ORDER-82,11/21/2024 0:00,11/27/2024,Bosta,"143 Street, Port Said, Egypt",Delivered
+SHIP-83,ORDER-83,5/27/2024 0:00,5/31/2024,Bosta,"22 Building, Cairo, Egypt",Delivered
+SHIP-84,ORDER-84,10/31/2024 0:00,11/7/2024,DHL,"139 Street, Port Said, Egypt",Delivered
+SHIP-85,ORDER-85,8/12/2024 0:00,8/19/2024,Bosta,"54 Building, Zagazig, Egypt",Delivered
+SHIP-86,ORDER-86,6/2/2026 0:00,6/5/2026,DHL,"75 Building, Mansoura, Egypt",Delivered
+SHIP-87,ORDER-87,7/14/2026 0:00,,FedEx,"37 Building, Mansoura, Egypt",In Transit
+SHIP-88,ORDER-88,1/20/2025 0:00,,FedEx,"163 Building, Mahalla, Egypt",Preparing
+SHIP-89,ORDER-89,3/26/2026 0:00,,Aramex,"26 Building, Port Said, Egypt",Returned
+SHIP-90,ORDER-90,5/8/2024 0:00,,DHL,"65 Street, Mahalla, Egypt",Preparing
+SHIP-91,ORDER-91,2/28/2024 0:00,3/5/2024,FedEx,"3 Street, Mahalla, Egypt",Delivered
+SHIP-92,ORDER-92,6/1/2026 0:00,,FedEx,"199 Street, Giza, Egypt",Returned
+SHIP-93,ORDER-93,6/28/2025 0:00,6/30/2025,Aramex,"151 Building, Aswan, Egypt",Delivered
+SHIP-94,ORDER-94,9/16/2026 0:00,,Bosta,"133 Building, Ismailia, Egypt",In Transit
+SHIP-95,ORDER-95,2/6/2026 0:00,,FedEx,"146 Road, Mahalla, Egypt",Returned
+SHIP-96,ORDER-96,12/5/2025 0:00,,FedEx,"109 Building, Aswan, Egypt",In Transit
+SHIP-97,ORDER-97,10/18/2025 0:00,,DHL,"179 Road, Tanta, Egypt",In Transit
+SHIP-98,ORDER-98,9/10/2024 0:00,9/15/2024,Egypt Post,"185 Road, Giza, Egypt",Delivered
+SHIP-99,ORDER-99,5/14/2024 0:00,5/20/2024,Aramex,"128 Road, Ismailia, Egypt",Delivered
+SHIP-100,ORDER-100,2/28/2024 0:00,,Aramex,"121 Road, Aswan, Egypt",Preparing
+SHIP-101,ORDER-101,7/5/2024 0:00,7/6/2024,Egypt Post,"173 Street, Giza, Egypt",Delivered
+SHIP-102,ORDER-102,4/6/2026 0:00,4/8/2026,DHL,"145 Road, Zagazig, Egypt",Delivered
+SHIP-103,ORDER-103,4/21/2025 0:00,4/24/2025,Aramex,"195 Building, Aswan, Egypt",Delivered
+SHIP-104,ORDER-104,4/17/2024 0:00,4/22/2024,Aramex,"130 Street, Aswan, Egypt",Delivered
+SHIP-105,ORDER-105,8/31/2025 0:00,9/2/2025,Egypt Post,"28 Street, Alexandria, Egypt",Delivered
+SHIP-106,ORDER-106,4/10/2025 0:00,,Aramex,"56 Road, Giza, Egypt",In Transit
+SHIP-107,ORDER-107,12/31/2025 0:00,1/1/2026,Aramex,"16 Street, Giza, Egypt",Delivered
+SHIP-108,ORDER-108,4/27/2026 0:00,5/4/2026,Bosta,"24 Road, Alexandria, Egypt",Delivered
+SHIP-109,ORDER-109,8/25/2026 0:00,,DHL,"115 Street, Cairo, Egypt",Returned
+SHIP-110,ORDER-110,10/1/2025 0:00,,Bosta,"162 Building, Cairo, Egypt",Returned
+SHIP-111,ORDER-111,3/14/2026 0:00,3/15/2026,FedEx,"136 Road, Zagazig, Egypt",Delivered
+SHIP-112,ORDER-112,9/26/2026 0:00,,Bosta,"61 Building, Mahalla, Egypt",Cancelled
+SHIP-113,ORDER-113,7/26/2026 0:00,7/31/2026,Bosta,"6 Building, Port Said, Egypt",Delivered
+SHIP-114,ORDER-114,12/8/2024 0:00,,Aramex,"96 Building, Aswan, Egypt",Preparing
+SHIP-115,ORDER-115,4/15/2024 0:00,4/19/2024,DHL,"188 Building, Mansoura, Egypt",Delivered
+SHIP-116,ORDER-116,7/4/2024 0:00,7/6/2024,DHL,"191 Street, Tanta, Egypt",Delivered
+SHIP-117,ORDER-117,11/24/2024 0:00,11/25/2024,FedEx,"113 Building, Aswan, Egypt",Delivered
+SHIP-118,ORDER-118,6/25/2026 0:00,,DHL,"6 Road, Mansoura, Egypt",Preparing
+SHIP-119,ORDER-119,3/21/2024 0:00,,FedEx,"41 Street, Alexandria, Egypt",In Transit
+SHIP-120,ORDER-120,8/2/2024 0:00,8/4/2024,Aramex,"93 Street, Aswan, Egypt",Delivered
+SHIP-121,ORDER-121,11/1/2024 0:00,11/7/2024,DHL,"24 Building, Ismailia, Egypt",Delivered
+SHIP-122,ORDER-122,7/9/2024 0:00,7/11/2024,Aramex,"22 Building, Mahalla, Egypt",Delivered
+SHIP-123,ORDER-123,2/28/2025 0:00,3/5/2025,Egypt Post,"133 Building, Zagazig, Egypt",Delivered
+SHIP-124,ORDER-124,5/4/2024 0:00,,Aramex,"100 Building, Aswan, Egypt",In Transit
+SHIP-125,ORDER-125,11/30/2024 0:00,12/7/2024,DHL,"138 Road, Aswan, Egypt",Delivered
+SHIP-126,ORDER-126,1/29/2025 0:00,,Aramex,"191 Road, Mansoura, Egypt",Preparing
+SHIP-127,ORDER-127,1/25/2024 0:00,,DHL,"69 Building, Aswan, Egypt",Cancelled
+SHIP-128,ORDER-128,10/26/2025 0:00,11/1/2025,Egypt Post,"104 Street, Ismailia, Egypt",Delivered
+SHIP-129,ORDER-129,1/31/2024 0:00,,Aramex,"62 Road, Port Said, Egypt",In Transit
+SHIP-130,ORDER-130,4/6/2025 0:00,4/13/2025,Bosta,"57 Building, Tanta, Egypt",Delivered
+SHIP-131,ORDER-131,10/5/2024 0:00,,DHL,"109 Road, Mahalla, Egypt",In Transit
+SHIP-132,ORDER-132,9/18/2024 0:00,9/21/2024,Aramex,"124 Street, Mahalla, Egypt",Delivered
+SHIP-133,ORDER-133,10/18/2025 0:00,,FedEx,"76 Road, Aswan, Egypt",In Transit
+SHIP-134,ORDER-134,2/6/2025 0:00,,DHL,"44 Building, Ismailia, Egypt",In Transit
+SHIP-135,ORDER-135,10/30/2024 0:00,11/3/2024,DHL,"96 Road, Zagazig, Egypt",Delivered
+SHIP-136,ORDER-136,4/21/2025 0:00,,Bosta,"52 Road, Aswan, Egypt",Preparing
+SHIP-137,ORDER-137,7/6/2026 0:00,7/8/2026,Bosta,"148 Street, Port Said, Egypt",Delivered
+SHIP-138,ORDER-138,5/17/2024 0:00,,Bosta,"5 Building, Cairo, Egypt",In Transit
+SHIP-139,ORDER-139,8/24/2024 0:00,8/29/2024,Egypt Post,"87 Road, Giza, Egypt",Delivered
+SHIP-140,ORDER-140,7/14/2026 0:00,7/15/2026,DHL,"183 Building, Cairo, Egypt",Delivered
+SHIP-141,ORDER-141,6/20/2026 0:00,6/24/2026,Aramex,"141 Road, Port Said, Egypt",Delivered
+SHIP-142,ORDER-142,8/2/2024 0:00,,Aramex,"131 Building, Zagazig, Egypt",In Transit
+SHIP-143,ORDER-143,10/20/2024 0:00,10/22/2024,FedEx,"85 Street, Cairo, Egypt",Delivered
+SHIP-144,ORDER-144,11/22/2025 0:00,11/23/2025,Aramex,"45 Street, Mansoura, Egypt",Delivered
+SHIP-145,ORDER-145,4/5/2026 0:00,,DHL,"188 Street, Mahalla, Egypt",Returned
+SHIP-146,ORDER-146,7/7/2024 0:00,,FedEx,"152 Road, Zagazig, Egypt",Preparing
+SHIP-147,ORDER-147,7/5/2024 0:00,7/8/2024,DHL,"4 Building, Ismailia, Egypt",Delivered
+SHIP-148,ORDER-148,1/15/2026 0:00,,Bosta,"143 Building, Cairo, Egypt",In Transit
+SHIP-149,ORDER-149,10/24/2025 0:00,10/28/2025,Bosta,"21 Road, Port Said, Egypt",Delivered
+SHIP-150,ORDER-150,4/4/2025 0:00,4/11/2025,Egypt Post,"159 Building, Mansoura, Egypt",Delivered
+SHIP-151,ORDER-151,8/2/2025 0:00,8/3/2025,Aramex,"195 Building, Tanta, Egypt",Delivered
+SHIP-152,ORDER-152,12/19/2024 0:00,,Aramex,"66 Building, Tanta, Egypt",In Transit
+SHIP-153,ORDER-153,5/8/2024 0:00,5/13/2024,Bosta,"128 Street, Ismailia, Egypt",Delivered
+SHIP-154,ORDER-154,7/25/2025 0:00,7/31/2025,Bosta,"71 Road, Mahalla, Egypt",Delivered
+SHIP-155,ORDER-155,4/11/2025 0:00,,DHL,"173 Street, Giza, Egypt",In Transit
+SHIP-156,ORDER-156,7/10/2025 0:00,7/15/2025,Aramex,"7 Road, Giza, Egypt",Delivered
+SHIP-157,ORDER-157,11/20/2025 0:00,11/27/2025,FedEx,"27 Building, Ismailia, Egypt",Delivered
+SHIP-158,ORDER-158,2/4/2026 0:00,2/11/2026,FedEx,"58 Building, Mahalla, Egypt",Delivered
+SHIP-159,ORDER-159,7/14/2025 0:00,,FedEx,"11 Road, Mansoura, Egypt",In Transit
+SHIP-160,ORDER-160,9/30/2024 0:00,,FedEx,"147 Building, Mahalla, Egypt",In Transit
+SHIP-161,ORDER-161,3/15/2026 0:00,3/21/2026,DHL,"85 Road, Mansoura, Egypt",Delivered
+SHIP-162,ORDER-162,9/3/2026 0:00,,FedEx,"30 Road, Mansoura, Egypt",In Transit
+SHIP-163,ORDER-163,1/14/2026 0:00,,Egypt Post,"22 Street, Giza, Egypt",In Transit
+SHIP-164,ORDER-164,7/2/2025 0:00,,Aramex,"118 Building, Mahalla, Egypt",Returned
+SHIP-165,ORDER-165,3/31/2024 0:00,4/5/2024,Aramex,"165 Building, Zagazig, Egypt",Delivered
+SHIP-166,ORDER-166,2/17/2026 0:00,2/24/2026,Aramex,"122 Street, Ismailia, Egypt",Delivered
+SHIP-167,ORDER-167,5/24/2024 0:00,5/28/2024,Egypt Post,"141 Street, Mansoura, Egypt",Delivered
+SHIP-168,ORDER-168,2/10/2026 0:00,,Aramex,"193 Building, Port Said, Egypt",In Transit
+SHIP-169,ORDER-169,3/17/2024 0:00,3/20/2024,FedEx,"116 Road, Zagazig, Egypt",Delivered
+SHIP-170,ORDER-170,12/14/2025 0:00,12/18/2025,FedEx,"115 Road, Mansoura, Egypt",Delivered
+SHIP-171,ORDER-171,7/23/2025 0:00,,Egypt Post,"104 Building, Tanta, Egypt",In Transit
+SHIP-172,ORDER-172,7/19/2025 0:00,7/23/2025,DHL,"129 Street, Tanta, Egypt",Delivered
+SHIP-173,ORDER-173,12/3/2025 0:00,,Aramex,"68 Road, Tanta, Egypt",In Transit
+SHIP-174,ORDER-174,11/20/2025 0:00,11/25/2025,Bosta,"97 Building, Aswan, Egypt",Delivered
+SHIP-175,ORDER-175,8/25/2025 0:00,,Egypt Post,"36 Road, Giza, Egypt",Returned
+SHIP-176,ORDER-176,3/23/2024 0:00,,FedEx,"123 Street, Zagazig, Egypt",In Transit
+SHIP-177,ORDER-177,10/26/2025 0:00,10/31/2025,FedEx,"154 Building, Cairo, Egypt",Delivered
+SHIP-178,ORDER-178,8/29/2026 0:00,9/4/2026,DHL,"117 Building, Zagazig, Egypt",Delivered
+SHIP-179,ORDER-179,8/28/2024 0:00,,Aramex,"137 Building, Alexandria, Egypt",Returned
+SHIP-180,ORDER-180,5/12/2025 0:00,,Bosta,"124 Road, Mahalla, Egypt",In Transit
+SHIP-181,ORDER-181,4/8/2026 0:00,4/13/2026,FedEx,"66 Street, Cairo, Egypt",Delivered
+SHIP-182,ORDER-182,8/19/2025 0:00,8/23/2025,Egypt Post,"94 Building, Mansoura, Egypt",Delivered
+SHIP-183,ORDER-183,2/16/2026 0:00,2/22/2026,Bosta,"169 Street, Tanta, Egypt",Delivered
+SHIP-184,ORDER-184,3/13/2026 0:00,,Bosta,"121 Building, Aswan, Egypt",In Transit
+SHIP-185,ORDER-185,3/8/2024 0:00,3/14/2024,FedEx,"113 Street, Tanta, Egypt",Delivered
+SHIP-186,ORDER-186,10/22/2024 0:00,10/29/2024,FedEx,"91 Building, Aswan, Egypt",Delivered
+SHIP-187,ORDER-187,8/28/2025 0:00,8/30/2025,FedEx,"104 Building, Cairo, Egypt",Delivered
+SHIP-188,ORDER-188,7/3/2024 0:00,,FedEx,"198 Street, Mahalla, Egypt",Cancelled
+SHIP-189,ORDER-189,12/3/2025 0:00,12/4/2025,DHL,"64 Road, Alexandria, Egypt",Delivered
+SHIP-190,ORDER-190,11/22/2025 0:00,11/29/2025,DHL,"53 Street, Tanta, Egypt",Delivered
+SHIP-191,ORDER-191,5/9/2026 0:00,5/13/2026,Egypt Post,"71 Road, Giza, Egypt",Delivered
+SHIP-192,ORDER-192,10/15/2024 0:00,10/19/2024,Aramex,"179 Building, Port Said, Egypt",Delivered
+SHIP-193,ORDER-193,12/9/2025 0:00,12/13/2025,Egypt Post,"88 Road, Giza, Egypt",Delivered
+SHIP-194,ORDER-194,3/12/2025 0:00,,Egypt Post,"111 Road, Tanta, Egypt",In Transit
+SHIP-195,ORDER-195,3/31/2026 0:00,,FedEx,"26 Building, Giza, Egypt",Preparing
+SHIP-196,ORDER-196,8/13/2024 0:00,8/15/2024,Egypt Post,"148 Building, Ismailia, Egypt",Delivered
+SHIP-197,ORDER-197,3/12/2026 0:00,,DHL,"108 Building, Zagazig, Egypt",Cancelled
+SHIP-198,ORDER-198,2/21/2025 0:00,,Egypt Post,"134 Road, Aswan, Egypt",Preparing
+SHIP-199,ORDER-199,7/11/2024 0:00,7/16/2024,Aramex,"7 Road, Ismailia, Egypt",Delivered
+SHIP-200,ORDER-200,4/17/2024 0:00,4/23/2024,DHL,"84 Road, Port Said, Egypt",Delivered
+SHIP-201,ORDER-201,8/18/2026 0:00,,DHL,"124 Building, Tanta, Egypt",In Transit
+SHIP-202,ORDER-202,4/1/2025 0:00,,FedEx,"77 Street, Aswan, Egypt",In Transit
+SHIP-203,ORDER-203,9/5/2025 0:00,9/10/2025,Egypt Post,"178 Building, Mansoura, Egypt",Delivered
+SHIP-204,ORDER-204,10/28/2025 0:00,,DHL,"5 Street, Cairo, Egypt",In Transit
+SHIP-205,ORDER-205,1/25/2024 0:00,1/28/2024,FedEx,"80 Road, Mahalla, Egypt",Delivered
+SHIP-206,ORDER-206,12/18/2025 0:00,12/25/2025,Aramex,"32 Building, Tanta, Egypt",Delivered
+SHIP-207,ORDER-207,3/5/2026 0:00,,Egypt Post,"32 Road, Port Said, Egypt",In Transit
+SHIP-208,ORDER-208,7/23/2024 0:00,7/28/2024,FedEx,"177 Building, Giza, Egypt",Delivered
+SHIP-209,ORDER-209,3/5/2026 0:00,3/12/2026,DHL,"113 Building, Tanta, Egypt",Delivered
+SHIP-210,ORDER-210,12/9/2025 0:00,12/15/2025,FedEx,"71 Building, Ismailia, Egypt",Delivered
+SHIP-211,ORDER-211,3/16/2024 0:00,3/18/2024,DHL,"185 Street, Ismailia, Egypt",Delivered
+SHIP-212,ORDER-212,7/15/2024 0:00,,Aramex,"52 Street, Port Said, Egypt",Returned
+SHIP-213,ORDER-213,4/15/2024 0:00,,Aramex,"120 Building, Cairo, Egypt",Returned
+SHIP-214,ORDER-214,7/30/2025 0:00,7/31/2025,Aramex,"186 Street, Ismailia, Egypt",Delivered
+SHIP-215,ORDER-215,7/17/2024 0:00,,Aramex,"43 Street, Ismailia, Egypt",In Transit
+SHIP-216,ORDER-216,6/2/2025 0:00,6/6/2025,Egypt Post,"191 Road, Mahalla, Egypt",Delivered
+SHIP-217,ORDER-217,4/6/2025 0:00,4/11/2025,Egypt Post,"143 Building, Zagazig, Egypt",Delivered
+SHIP-218,ORDER-218,4/8/2024 0:00,4/14/2024,Aramex,"186 Road, Port Said, Egypt",Delivered
+SHIP-219,ORDER-219,5/18/2025 0:00,5/22/2025,Aramex,"198 Street, Zagazig, Egypt",Delivered
+SHIP-220,ORDER-220,10/15/2025 0:00,,FedEx,"193 Building, Zagazig, Egypt",In Transit
+SHIP-221,ORDER-221,4/4/2024 0:00,4/11/2024,Bosta,"124 Building, Tanta, Egypt",Delivered
+SHIP-222,ORDER-222,2/9/2025 0:00,2/15/2025,FedEx,"109 Road, Mahalla, Egypt",Delivered
+SHIP-223,ORDER-223,11/26/2024 0:00,,Bosta,"176 Road, Giza, Egypt",Returned
+SHIP-224,ORDER-224,4/27/2024 0:00,5/2/2024,Egypt Post,"193 Road, Ismailia, Egypt",Delivered
+SHIP-225,ORDER-225,10/4/2025 0:00,10/7/2025,Aramex,"120 Building, Cairo, Egypt",Delivered
+SHIP-226,ORDER-226,2/2/2025 0:00,2/5/2025,FedEx,"153 Building, Alexandria, Egypt",Delivered
+SHIP-227,ORDER-227,7/25/2024 0:00,,DHL,"61 Building, Mansoura, Egypt",In Transit
+SHIP-228,ORDER-228,10/6/2025 0:00,10/9/2025,Egypt Post,"85 Road, Ismailia, Egypt",Delivered
+SHIP-229,ORDER-229,7/31/2024 0:00,8/2/2024,DHL,"38 Building, Cairo, Egypt",Delivered
+SHIP-230,ORDER-230,6/25/2026 0:00,,Bosta,"60 Building, Cairo, Egypt",In Transit
+SHIP-231,ORDER-231,3/26/2024 0:00,4/2/2024,Aramex,"70 Road, Tanta, Egypt",Delivered
+SHIP-232,ORDER-232,2/19/2026 0:00,2/24/2026,Egypt Post,"135 Building, Cairo, Egypt",Delivered
+SHIP-233,ORDER-233,4/24/2024 0:00,5/1/2024,DHL,"119 Street, Aswan, Egypt",Delivered
+SHIP-234,ORDER-234,9/20/2025 0:00,9/22/2025,FedEx,"152 Building, Tanta, Egypt",Delivered
+SHIP-235,ORDER-235,4/7/2024 0:00,4/12/2024,Bosta,"97 Building, Aswan, Egypt",Delivered
+SHIP-236,ORDER-236,3/1/2026 0:00,,DHL,"161 Street, Alexandria, Egypt",In Transit
+SHIP-237,ORDER-237,9/12/2026 0:00,9/17/2026,FedEx,"117 Road, Port Said, Egypt",Delivered
+SHIP-238,ORDER-238,9/12/2025 0:00,,Egypt Post,"77 Road, Alexandria, Egypt",Preparing
+SHIP-239,ORDER-239,4/24/2024 0:00,,Aramex,"24 Road, Mahalla, Egypt",In Transit
+SHIP-240,ORDER-240,7/10/2026 0:00,7/15/2026,Aramex,"28 Building, Ismailia, Egypt",Delivered
+SHIP-241,ORDER-241,5/14/2025 0:00,,Egypt Post,"187 Building, Port Said, Egypt",In Transit
+SHIP-242,ORDER-242,4/9/2026 0:00,4/16/2026,Egypt Post,"107 Road, Cairo, Egypt",Delivered
+SHIP-243,ORDER-243,12/25/2024 0:00,12/26/2024,DHL,"88 Road, Zagazig, Egypt",Delivered
+SHIP-244,ORDER-244,9/15/2026 0:00,,DHL,"119 Road, Cairo, Egypt",In Transit
+SHIP-245,ORDER-245,11/3/2024 0:00,11/6/2024,FedEx,"161 Building, Giza, Egypt",Delivered
+SHIP-246,ORDER-246,9/14/2025 0:00,9/17/2025,FedEx,"78 Street, Ismailia, Egypt",Delivered
+SHIP-247,ORDER-247,7/3/2024 0:00,7/6/2024,DHL,"37 Street, Ismailia, Egypt",Delivered
+SHIP-248,ORDER-248,7/30/2024 0:00,,Egypt Post,"197 Building, Mansoura, Egypt",Returned
+SHIP-249,ORDER-249,8/15/2025 0:00,8/16/2025,Egypt Post,"144 Building, Alexandria, Egypt",Delivered
+SHIP-250,ORDER-250,7/10/2025 0:00,7/14/2025,Aramex,"28 Road, Cairo, Egypt",Delivered
+SHIP-251,ORDER-251,3/16/2025 0:00,,Egypt Post,"34 Street, Port Said, Egypt",In Transit
+SHIP-252,ORDER-252,4/14/2025 0:00,,DHL,"117 Road, Cairo, Egypt",Returned
+SHIP-253,ORDER-253,5/2/2025 0:00,5/5/2025,Egypt Post,"167 Street, Mansoura, Egypt",Delivered
+SHIP-254,ORDER-254,4/20/2025 0:00,4/25/2025,Bosta,"45 Building, Alexandria, Egypt",Delivered
+SHIP-255,ORDER-255,5/10/2026 0:00,5/13/2026,FedEx,"166 Building, Cairo, Egypt",Delivered
+SHIP-256,ORDER-256,8/13/2024 0:00,,DHL,"146 Building, Mansoura, Egypt",In Transit
+SHIP-257,ORDER-257,1/6/2026 0:00,,Aramex,"181 Building, Mahalla, Egypt",Returned
+SHIP-258,ORDER-258,6/4/2026 0:00,,Bosta,"49 Building, Aswan, Egypt",In Transit
+SHIP-259,ORDER-259,5/14/2026 0:00,5/16/2026,Aramex,"36 Building, Aswan, Egypt",Delivered
+SHIP-260,ORDER-260,7/9/2026 0:00,,FedEx,"188 Street, Ismailia, Egypt",In Transit
+SHIP-261,ORDER-261,3/1/2025 0:00,3/8/2025,DHL,"120 Building, Alexandria, Egypt",Delivered
+SHIP-262,ORDER-262,7/5/2026 0:00,,Aramex,"121 Road, Ismailia, Egypt",Returned
+SHIP-263,ORDER-263,8/12/2025 0:00,8/17/2025,Aramex,"169 Road, Zagazig, Egypt",Delivered
+SHIP-264,ORDER-264,10/25/2024 0:00,,Bosta,"169 Road, Mahalla, Egypt",In Transit
+SHIP-265,ORDER-265,9/28/2024 0:00,,FedEx,"61 Building, Port Said, Egypt",In Transit
+SHIP-266,ORDER-266,8/8/2024 0:00,,Bosta,"98 Building, Aswan, Egypt",In Transit
+SHIP-267,ORDER-267,9/28/2024 0:00,10/1/2024,DHL,"69 Street, Mansoura, Egypt",Delivered
+SHIP-268,ORDER-268,2/5/2025 0:00,,Aramex,"106 Street, Ismailia, Egypt",In Transit
+SHIP-269,ORDER-269,12/4/2025 0:00,12/9/2025,Aramex,"182 Street, Alexandria, Egypt",Delivered
+SHIP-270,ORDER-270,5/17/2024 0:00,5/23/2024,DHL,"66 Street, Alexandria, Egypt",Delivered
+SHIP-271,ORDER-271,3/11/2026 0:00,,FedEx,"46 Building, Port Said, Egypt",Returned
+SHIP-272,ORDER-272,5/31/2024 0:00,6/2/2024,Aramex,"10 Building, Aswan, Egypt",Delivered
+SHIP-273,ORDER-273,6/8/2024 0:00,,Aramex,"146 Building, Mahalla, Egypt",Cancelled
+SHIP-274,ORDER-274,12/2/2025 0:00,,Bosta,"46 Building, Cairo, Egypt",In Transit
+SHIP-275,ORDER-275,11/12/2025 0:00,11/14/2025,FedEx,"100 Street, Ismailia, Egypt",Delivered
+SHIP-276,ORDER-276,5/30/2025 0:00,,Egypt Post,"39 Building, Zagazig, Egypt",In Transit
+SHIP-277,ORDER-277,8/8/2026 0:00,8/15/2026,Aramex,"117 Building, Giza, Egypt",Delivered
+SHIP-278,ORDER-278,3/11/2024 0:00,,Egypt Post,"36 Road, Tanta, Egypt",Cancelled
+SHIP-279,ORDER-279,9/4/2025 0:00,,FedEx,"200 Street, Cairo, Egypt",Preparing
+SHIP-280,ORDER-280,3/28/2024 0:00,,FedEx,"106 Street, Giza, Egypt",In Transit
+SHIP-281,ORDER-281,12/14/2025 0:00,12/15/2025,Egypt Post,"93 Building, Ismailia, Egypt",Delivered
+SHIP-282,ORDER-282,4/23/2025 0:00,4/26/2025,Bosta,"112 Road, Mahalla, Egypt",Delivered
+SHIP-283,ORDER-283,4/6/2026 0:00,4/12/2026,FedEx,"152 Building, Mahalla, Egypt",Delivered
+SHIP-284,ORDER-284,7/26/2024 0:00,7/31/2024,FedEx,"14 Road, Giza, Egypt",Delivered
+SHIP-285,ORDER-285,8/9/2026 0:00,,DHL,"35 Street, Port Said, Egypt",In Transit
+SHIP-286,ORDER-286,3/8/2025 0:00,,Bosta,"152 Road, Port Said, Egypt",Preparing
+SHIP-287,ORDER-287,1/20/2024 0:00,1/21/2024,FedEx,"136 Road, Port Said, Egypt",Delivered
+SHIP-288,ORDER-288,4/12/2025 0:00,4/19/2025,Egypt Post,"192 Building, Cairo, Egypt",Delivered
+SHIP-289,ORDER-289,4/24/2025 0:00,,Egypt Post,"148 Street, Alexandria, Egypt",In Transit
+SHIP-290,ORDER-290,6/25/2026 0:00,7/1/2026,Aramex,"144 Building, Tanta, Egypt",Delivered
+SHIP-291,ORDER-291,12/9/2024 0:00,12/10/2024,DHL,"89 Road, Port Said, Egypt",Delivered
+SHIP-292,ORDER-292,6/26/2025 0:00,,Aramex,"28 Street, Mansoura, Egypt",Returned
+SHIP-293,ORDER-293,12/15/2025 0:00,12/18/2025,Bosta,"17 Street, Tanta, Egypt",Delivered
+SHIP-294,ORDER-294,10/25/2025 0:00,10/27/2025,DHL,"59 Road, Mahalla, Egypt",Delivered
+SHIP-295,ORDER-295,3/1/2026 0:00,3/3/2026,Bosta,"30 Street, Mahalla, Egypt",Delivered
+SHIP-296,ORDER-296,5/10/2024 0:00,5/14/2024,FedEx,"197 Street, Port Said, Egypt",Delivered
+SHIP-297,ORDER-297,6/12/2024 0:00,6/13/2024,Bosta,"174 Building, Alexandria, Egypt",Delivered
+SHIP-298,ORDER-298,1/29/2024 0:00,1/31/2024,Aramex,"22 Building, Port Said, Egypt",Delivered
+SHIP-299,ORDER-299,9/29/2026 0:00,10/2/2026,DHL,"79 Road, Ismailia, Egypt",Delivered
+SHIP-300,ORDER-300,8/13/2024 0:00,8/16/2024,Aramex,"152 Road, Alexandria, Egypt",Delivered

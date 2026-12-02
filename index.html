@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart E-Commerce Management System | E_commerce Database Portfolio</title>
+
+  <!-- Google Fonts: Cairo, Inter, Plus Jakarta Sans & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- PapaParse CDN for Parsing the 8 CSV Tables -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration with Class-Based Dark Mode -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            brand: {
+              navy: '#1e3a8a',
+              navyDark: '#172554',
+              slate: '#0f172a',
+              teal: '#0d9488',
+              tealLight: '#14b8a6',
+              surface: '#f8fafc',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <script>
+    if (
+      localStorage.getItem('theme') === 'dark' ||
+      (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    ) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+
+  <style>
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(30, 58, 138, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-grid-pattern {
+      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    pre::-webkit-scrollbar,
+    .output-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    pre::-webkit-scrollbar-track,
+    .output-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+      border-radius: 8px;
+    }
+    pre::-webkit-scrollbar-thumb,
+    .output-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 8px;
+    }
+    pre::-webkit-scrollbar-thumb:hover,
+    .output-scroll::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* T-SQL Syntax Highlighting Tokens */
+    .sql-kw { color: #38bdf8; font-weight: 600; }
+    .sql-fn { color: #c084fc; font-weight: 500; }
+    .sql-str { color: #34d399; }
+    .sql-num { color: #fbbf24; }
+    .sql-op { color: #94a3b8; }
+    .sql-cmt { color: #64748b; font-style: italic; }
+  </style>
+</head>
+<body class="bg-brand-surface dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased selection:bg-brand-teal selection:text-white transition-colors duration-300">
+
+  <!-- Hidden Multi-File Input for Local CSV Loading -->
+  <input type="file" id="csvMultiInput" accept=".csv" multiple class="hidden" onchange="handleManualCsvUpload(event)" />
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#overview" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-navy to-brand-teal flex items-center justify-center text-white font-display font-bold shadow-md group-hover:scale-105 transition-transform">
+            DB
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-tight">
+              Smart E-Commerce DB
+            </span>
+            <span class="text-[11px] font-medium text-brand-teal dark:text-brand-tealLight tracking-wide uppercase">
+              SQL Server • E_commerce
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#timeline" class="hover:text-brand-navy dark:hover:text-teal-400 transition-colors">Timeline</a>
+          <a href="#diagrams" class="hover:text-brand-navy dark:hover:text-teal-400 transition-colors">ERD & Mapping</a>
+          <a href="#data-explorer" class="hover:text-brand-navy dark:hover:text-teal-400 transition-colors">8 CSV Tables</a>
+          <a href="#sql-showcase" class="hover:text-brand-navy dark:hover:text-teal-400 transition-colors">25 SQL Queries</a>
+          <a href="#team" class="hover:text-brand-navy dark:hover:text-teal-400 transition-colors">Team</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button
+            id="themeToggleBtn"
+            type="button"
+            onclick="toggleDarkMode()"
+            class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer"
+            title="Toggle Dark / Light Mode"
+            aria-label="Toggle Dark Mode"
+          >
+            <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <button
+            id="presenterToggleBtn"
+            type="button"
+            onclick="togglePresenterBanner()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer"
+            title="Toggle Executive Summary for Presentation"
+          >
+            <svg class="w-4 h-4 text-brand-teal dark:text-brand-tealLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="hidden lg:inline">Presenter Summary</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="downloadFullSqlScript()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-navy hover:bg-brand-navyDark dark:bg-brand-teal dark:hover:bg-teal-600 text-white shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span class="hidden sm:inline">Download SQL</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none"
+            aria-label="Open Navigation Menu"
+          >
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+        <a href="#timeline" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Timeline</a>
+        <a href="#diagrams" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">ERD & Relational Mapping</a>
+        <a href="#data-explorer" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">8 CSV Tables Explorer</a>
+        <a href="#sql-showcase" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">25 SQL Queries</a>
+        <a href="#team" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Team & Accounts</a>
+      </div>
+    </div>
+
+    <div id="presenterBanner" class="hidden bg-brand-slate text-white border-t border-slate-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-brand-tealLight text-xs font-semibold uppercase tracking-wider mb-1">
+              <span class="w-2 h-2 rounded-full bg-brand-tealLight animate-pulse"></span>
+              Executive Quick Summary (Presenter Mode)
+            </div>
+            <p class="text-sm text-slate-200 leading-relaxed">
+              <strong>Database:</strong> <code class="font-mono text-teal-300">E_commerce</code> on Microsoft SQL Server across 8 normalized (3NF) core tables with <strong>1,910 total records</strong> (<code class="font-mono text-xs">10 Categories, 80 Customers, 100 Products, 20 Suppliers, 300 Orders, 800 Order Details, 300 Payments, 300 Shipments</code>), powering 25 Business Intelligence T-SQL queries.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="togglePresenterBanner()"
+            class="self-start md:self-center px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-600 shrink-0 cursor-pointer"
+          >
+            Hide Summary
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section id="overview" class="relative overflow-hidden bg-grid-pattern pt-14 pb-20 sm:pt-20 sm:pb-24 border-b border-slate-200 dark:border-slate-800">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-brand-navy/10 dark:bg-blue-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-40 -left-24 w-80 h-80 rounded-full bg-brand-teal/10 dark:bg-teal-500/10 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 dark:bg-slate-900 border border-blue-200/80 dark:border-slate-700 text-brand-navy dark:text-teal-300 text-xs sm:text-sm font-semibold mb-6 shadow-xs">
+        <span class="w-2 h-2 rounded-full bg-brand-teal dark:bg-brand-tealLight"></span>
+        Microsoft SQL Server • Database: E_commerce • 1,910 Records • Team-3
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-brand-slate dark:text-white tracking-tight max-w-4xl mx-auto leading-[1.15]">
+        Smart E-Commerce <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-navy to-brand-teal dark:from-blue-400 dark:to-teal-300">Management System</span>
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
+        An end-to-end relational database design on Microsoft SQL Server (<code class="font-mono text-sm text-brand-navy dark:text-teal-300 font-semibold">E_commerce</code>), built with strict Third Normal Form (3NF) integrity, ERD & Schema Mapping, live CSV tables, and 25 Business Intelligence T-SQL queries.
+      </p>
+
+      <!-- Explore CTA Buttons -->
+      <div class="mt-9 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="#data-explorer"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-brand-navy hover:bg-brand-navyDark dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-900/20 transition-all"
+        >
+          <span>Explore 8 Live CSV Tables</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+          </svg>
+        </a>
+        <a
+          href="#sql-showcase"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base border border-slate-300 dark:border-slate-700 shadow-xs transition-all"
+        >
+          <svg class="w-4 h-4 text-brand-teal dark:text-brand-tealLight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Explore & Run 25 BI Queries</span>
+        </a>
+        <a
+          href="#team"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-teal-50 hover:bg-brand-teal dark:bg-teal-950/60 dark:hover:bg-brand-teal text-brand-teal dark:text-teal-300 hover:text-white dark:hover:text-white font-semibold text-sm sm:text-base border border-brand-teal/30 dark:border-teal-700/60 shadow-xs transition-all"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Explore Team & Accounts</span>
+        </a>
+      </div>
+
+      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-navy dark:text-blue-400">8</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Core 3NF Tables</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-teal dark:text-brand-tealLight">1,910</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Dataset Rows</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-navy dark:text-blue-400">25</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Interactive BI Queries</div>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 shadow-xs text-center">
+          <div class="font-display text-2xl sm:text-3xl font-extrabold text-brand-teal dark:text-brand-tealLight">7</div>
+          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">Team Members</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTERACTIVE VERTICAL PROJECT JOURNEY TIMELINE                      -->
+  <!-- ===================================================================== -->
+  <section id="timeline" class="py-20 sm:py-24 bg-brand-surface dark:bg-slate-950">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal dark:text-brand-tealLight">Step-by-Step Engineering</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-slate dark:text-white">
+          Project Evolution Timeline
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Follow our database lifecycle from initial business rules and entity-relationship modeling to CSV data seeding and executive analytics.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-12" role="tablist" aria-label="Filter Timeline Phases">
+        <button onclick="filterTimeline('all', this)" class="timeline-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-navy text-white shadow-xs transition-all cursor-pointer">
+          All Phases (05)
+        </button>
+        <button onclick="filterTimeline('design', this)" class="timeline-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+          Design (01-02)
+        </button>
+        <button onclick="filterTimeline('implementation', this)" class="timeline-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+          Implementation (03)
+        </button>
+        <button onclick="filterTimeline('analytics', this)" class="timeline-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+          Analytics (04)
+        </button>
+        <button onclick="filterTimeline('delivery', this)" class="timeline-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+          Delivery (05)
+        </button>
+      </div>
+
+      <div class="relative">
+        <div class="absolute left-5 sm:left-8 top-2 bottom-2 w-0.5 bg-gradient-to-b from-brand-navy via-brand-teal to-slate-300 dark:to-slate-700"></div>
+
+        <div class="space-y-8">
+          <!-- PHASE 01 -->
+          <div class="timeline-item reveal-card relative pl-14 sm:pl-20" data-category="design">
+            <div class="absolute left-1.5 sm:left-4 top-6 w-8 h-8 rounded-full bg-brand-navy text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-brand-surface dark:ring-slate-950 shadow-md">
+              01
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-brand-navy dark:text-blue-300 text-xs font-bold">Phase 01</span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Conceptual Modeling</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Completed
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                Requirements Analysis & Conceptual ERD Design
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Identified core e-commerce entities and defined 1:1 and 1:N cardinalities across customer profiles, product catalogs, category taxonomies, supplier sourcing, order headers, line-item order details, payment tracking, and carrier shipments.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">Customers (80)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">Products (100)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">Categories (10)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">Suppliers (20)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">Orders (300)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">[Order Details] (800)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">Payments (300)</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono text-xs">Shipments (300)</span>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span><strong>Tools:</strong> Draw.io, Entity-Relationship Modeling</span>
+                <a href="#diagrams" class="text-brand-teal dark:text-brand-tealLight font-semibold hover:underline">View Conceptual ERD →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHASE 02 -->
+          <div class="timeline-item reveal-card relative pl-14 sm:pl-20" data-category="design">
+            <div class="absolute left-1.5 sm:left-4 top-6 w-8 h-8 rounded-full bg-brand-teal text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-brand-surface dark:ring-slate-950 shadow-md">
+              02
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-brand-teal dark:text-teal-300 text-xs font-bold">Phase 02</span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Logical Design & Integrity</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Completed
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                Relational Schema Mapping & 3NF Normalization
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Translated the conceptual ERD into T-SQL tables in database <code class="font-mono text-xs text-brand-navy dark:text-teal-300">E_commerce</code>, enforcing Primary Keys, Foreign Keys, and Third Normal Form (3NF) decomposition across all 8 tables.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span><strong>Tools:</strong> SSMS Database Diagrams, Relational Mapping</span>
+                <a href="#diagrams" class="text-brand-navy dark:text-teal-300 hover:text-brand-teal font-semibold">View Mapping Diagram →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHASE 03 -->
+          <div class="timeline-item reveal-card relative pl-14 sm:pl-20" data-category="implementation">
+            <div class="absolute left-1.5 sm:left-4 top-6 w-8 h-8 rounded-full bg-brand-navy text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-brand-surface dark:ring-slate-950 shadow-md">
+              03
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/70 text-brand-navy dark:text-blue-300 text-xs font-bold">Phase 03</span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Physical Implementation</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  1,910 Rows Seeded
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                CSV Data Seeding & Referential Integrity Testing
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Imported 8 structured CSV tables (<code class="font-mono text-xs text-brand-navy dark:text-teal-300">CUST-1..80</code>, <code class="font-mono text-xs text-brand-navy dark:text-teal-300">PROD-1..100</code>, <code class="font-mono text-xs text-brand-navy dark:text-teal-300">ORDER-1..300</code>, <code class="font-mono text-xs text-brand-navy dark:text-teal-300">ORDER_D-1..800</code>) spanning Egyptian cities and carriers (Aramex, DHL, Bosta, FedEx, Egypt Post).
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span><strong>Deliverables:</strong> 8 CSV Dataset Files (1,910 Rows)</span>
+                <a href="#data-explorer" class="text-brand-teal dark:text-brand-tealLight font-semibold hover:underline">Browse Live CSV Tables →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHASE 04 -->
+          <div class="timeline-item reveal-card relative pl-14 sm:pl-20" data-category="analytics">
+            <div class="absolute left-1.5 sm:left-4 top-6 w-8 h-8 rounded-full bg-brand-teal text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-brand-surface dark:ring-slate-950 shadow-md">
+              04
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/70 text-brand-teal dark:text-teal-300 text-xs font-bold">Phase 04</span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Business Intelligence</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  25 Queries Ready
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                Business Intelligence & 25 T-SQL Analytics Queries
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Authored 25 analytical T-SQL queries in <code class="font-mono text-xs text-brand-navy dark:text-teal-300">SQLQuery1.sql</code> with live execution against the 8 CSV datasets.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span><strong>Tools:</strong> T-SQL Window Functions, CTEs, Self-Joins, DATEDIFF</span>
+                <a href="#sql-showcase" class="text-brand-navy dark:text-teal-300 hover:text-brand-teal font-semibold">Run All 25 SQL Queries →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHASE 05 -->
+          <div class="timeline-item reveal-card relative pl-14 sm:pl-20" data-category="delivery">
+            <div class="absolute left-1.5 sm:left-4 top-6 w-8 h-8 rounded-full bg-brand-slate dark:bg-slate-700 text-white font-display font-bold text-xs flex items-center justify-center ring-4 ring-brand-surface dark:ring-slate-950 shadow-md">
+              05
+            </div>
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 sm:p-7 shadow-xs hover:shadow-md transition-shadow">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold">Phase 05</span>
+                  <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Delivery & Defense</span>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Completed
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">
+                Presentation & Deliverables
+              </h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Compiled the 36-slide executive presentation, solo delivery walkthrough documentation, downloadable T-SQL script (<code class="font-mono text-xs text-brand-navy dark:text-teal-300">SQLQuery1.sql</code>), and this interactive Team-3 portfolio hub.
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <span><strong>Tools:</strong> 36-Slide Presentation, Solo Delivery Docs, GitHub Pages</span>
+                <button type="button" onclick="downloadFullSqlScript()" class="text-brand-navy dark:text-teal-300 hover:text-brand-teal font-semibold cursor-pointer">
+                  Download SQLQuery1.sql ↓
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3.5 VISUAL ARCHITECTURE: ERD DIAGRAM & RELATIONAL MAPPING GALLERY     -->
+  <!-- ===================================================================== -->
+  <section id="diagrams" class="py-20 sm:py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal dark:text-brand-tealLight">Database Blueprints</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-slate dark:text-white">
+          ERD Diagram & Relational Mapping
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Place <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">image.jpg</code> and <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">Screenshot 2026-12-01 155628.png</code> in the same folder as <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">index.html</code> (or select them manually below).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Card 1: Conceptual ERD Diagram (image.jpg) -->
+        <div class="reveal-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-brand-surface dark:bg-slate-950 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col">
+          <div class="p-5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950 text-brand-navy dark:text-blue-300 text-[11px] font-bold uppercase tracking-wider">
+                Conceptual Design
+              </span>
+              <h3 class="mt-1.5 font-display font-bold text-lg text-slate-900 dark:text-white">
+                Entity-Relationship Diagram (ERD)
+              </h3>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">
+                Choose Image
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'erdImgEl', 'erdFallback')" />
+              </label>
+              <button
+                type="button"
+                onclick="openLightbox(document.getElementById('erdImgEl').src, 'Conceptual Entity-Relationship Diagram (ERD) - E_commerce')"
+                class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-brand-navy dark:hover:bg-brand-teal text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all cursor-pointer"
+              >
+                Zoom
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-6 flex-1 flex items-center justify-center bg-slate-100/70 dark:bg-slate-900/50 min-h-[290px]">
+            <img
+              id="erdImgEl"
+              src="image.jpg"
+              alt="Smart E-Commerce Conceptual Entity Relationship Diagram (ERD)"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="this.style.display='none'; document.getElementById('erdFallback').classList.remove('hidden');"
+              class="w-full h-auto max-h-[380px] object-contain rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-2 cursor-zoom-in shadow-2xs"
+            />
+            <div id="erdFallback" class="hidden w-full rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+              <p class="font-display font-bold text-sm text-slate-800 dark:text-white">Image not found at <code class="font-mono">./image.jpg</code></p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Put <code class="font-mono text-brand-navy dark:text-teal-300">image.jpg</code> in the same folder as <code class="font-mono">index.html</code> or click <strong>Choose Image</strong> above.</p>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>File: <code class="font-mono">image.jpg</code> • 8 Entities & 1:1 / 1:N Cardinalities</span>
+            <a href="#data-explorer" class="text-brand-navy dark:text-teal-300 font-semibold hover:underline">
+              Inspect 8 Tables →
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 2: SQL Server Database Diagram & Mapping (Screenshot 2026-12-01 155628.png) -->
+        <div class="reveal-card rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-brand-surface dark:bg-slate-950 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col">
+          <div class="p-5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-brand-teal dark:text-teal-300 text-[11px] font-bold uppercase tracking-wider">
+                SSMS Schema • 3NF
+              </span>
+              <h3 class="mt-1.5 font-display font-bold text-lg text-slate-900 dark:text-white">
+                Relational Schema Mapping (SSMS Diagram)
+              </h3>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold cursor-pointer">
+                Choose Image
+                <input type="file" accept="image/*" class="hidden" onchange="previewLocalImage(event, 'mappingImgEl', 'mappingFallback')" />
+              </label>
+              <button
+                type="button"
+                onclick="openLightbox(document.getElementById('mappingImgEl').src, 'SQL Server Relational Schema Mapping - E_commerce')"
+                class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-brand-navy dark:hover:bg-brand-teal text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-all cursor-pointer"
+              >
+                Zoom
+              </button>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-6 flex-1 flex items-center justify-center bg-slate-100/70 dark:bg-slate-900/50 min-h-[290px]">
+            <img
+              id="mappingImgEl"
+              src="Screenshot 2026-12-01 155628.png"
+              alt="SQL Server Database Diagram and Relational Schema Mapping"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="this.style.display='none'; document.getElementById('mappingFallback').classList.remove('hidden');"
+              class="w-full h-auto max-h-[380px] object-contain rounded-xl border border-slate-200 dark:border-slate-700 bg-white p-2 cursor-zoom-in shadow-2xs"
+            />
+            <div id="mappingFallback" class="hidden w-full rounded-xl border-2 border-dashed border-slate-300 dark:border-slate-700 p-8 text-center">
+              <p class="font-display font-bold text-sm text-slate-800 dark:text-white">Image not found at <code class="font-mono">./Screenshot 2026-12-01 155628.png</code></p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Put the PNG in the same folder as <code class="font-mono">index.html</code> or click <strong>Choose Image</strong> above.</p>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
+            <span>File: <code class="font-mono">Screenshot 2026-12-01 155628.png</code> • PK/FK Links</span>
+            <a href="#data-explorer" class="text-brand-navy dark:text-teal-300 font-semibold hover:underline">
+              Browse CSV Rows →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3.8 LIVE 8 CSV TABLES DATA EXPLORER (CONNECTED TO YOUR 8 CSV FILES)   -->
+  <!-- ===================================================================== -->
+  <section id="data-explorer" class="py-20 sm:py-24 bg-brand-surface dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-teal dark:text-brand-tealLight">Real Dataset Integration</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-slate dark:text-white">
+            8 CSV Tables Live Explorer
+          </h2>
+          <p class="mt-2 text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">
+            Automatically loads your 8 CSV files (<code class="font-mono text-xs">Categories, Customers, Products, Suppliers, Orders, Order Details, Payments, Shipments</code>) when served, or click <strong>Load 8 CSV Files</strong> if opening locally via <code class="font-mono text-xs">file://</code>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <span id="csvStatusBadge" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            Checking CSV files...
+          </span>
+          <button
+            type="button"
+            onclick="document.getElementById('csvMultiInput').click()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-navy hover:bg-brand-navyDark dark:bg-brand-teal dark:hover:bg-teal-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Load 8 CSV Files</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table Selector Pills -->
+      <div id="csvTableTabs" class="flex flex-wrap gap-2 mb-6"></div>
+
+      <!-- Active Table Preview Box -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-xs">
+        <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="activeTableTitle" class="font-mono font-bold text-base sm:text-lg text-brand-navy dark:text-blue-300">
+                Products.csv
+              </h3>
+              <span id="activeTableMeta" class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950 text-brand-teal dark:text-teal-300 font-mono text-xs font-semibold">
+                100 rows • PK: product_id
+              </span>
+            </div>
+            <p id="activeTableSchemaDesc" class="text-xs text-slate-500 dark:text-slate-400 mt-1 font-mono">
+              Columns: product_id, product_name, category_id, supplier_id, unit_price, stock_quantity
+            </p>
+          </div>
+
+          <input
+            id="csvRowFilterInput"
+            type="text"
+            oninput="renderActiveCsvTable()"
+            placeholder="Filter rows in current table..."
+            class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-brand-navy dark:focus:border-brand-teal"
+          />
+        </div>
+
+        <div id="csvTableContainer" class="output-scroll overflow-x-auto max-h-[420px]"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. INTERACTIVE 25 SQL ANALYTICS & BI QUERIES SHOWCASE                 -->
+  <!-- ===================================================================== -->
+  <section id="sql-showcase" class="py-20 sm:py-24 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal dark:text-brand-tealLight">SQLQuery1.sql • Live CSV-Backed SQL Engine</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-slate dark:text-white">
+          25 SQL Analytics & BI Queries
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Click <strong class="text-brand-teal dark:text-brand-tealLight">Run Query</strong> on any card to compute real results directly from your 8 CSV files (<code class="font-mono text-xs">Smart Watch Model 90</code>, <code class="font-mono text-xs">CUST-12 Amr Ibrahim</code>, <code class="font-mono text-xs">Aramex</code>, etc.).
+        </p>
+      </div>
+
+      <!-- Filter Tabs & Search Bar Controls -->
+      <div class="bg-brand-surface dark:bg-slate-950 p-4 sm:p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 mb-8 space-y-4 shadow-2xs">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter SQL Queries by Category">
+          <button type="button" onclick="setSqlCategory('all', this)" class="sql-cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-navy text-white shadow-xs transition-all cursor-pointer">
+            All (25)
+          </button>
+          <button type="button" onclick="setSqlCategory('products', this)" class="sql-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+            Products & Sales (8)
+          </button>
+          <button type="button" onclick="setSqlCategory('customers', this)" class="sql-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+            Customers & Growth (5)
+          </button>
+          <button type="button" onclick="setSqlCategory('inventory', this)" class="sql-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+            Inventory & Suppliers (6)
+          </button>
+          <button type="button" onclick="setSqlCategory('orders', this)" class="sql-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer">
+            Orders, Payments & Shipping (6)
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="sqlSearchInput"
+              type="text"
+              oninput="handleSqlSearch(this.value)"
+              placeholder="Search queries by title, table, or keyword (e.g., LAG, Self-Join, discount, carrier, stock)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:border-brand-navy dark:focus:border-brand-teal focus:ring-2 focus:ring-brand-navy/10"
+            />
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="toggleAllSqlCards(true)"
+              class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Expand All
+            </button>
+            <button
+              type="button"
+              onclick="toggleAllSqlCards(false)"
+              class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Collapse All
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1">
+          <span id="sqlResultsCount">Showing 25 of 25 Business Intelligence Queries</span>
+          <button type="button" onclick="downloadFullSqlScript()" class="text-brand-navy dark:text-teal-300 hover:text-brand-teal font-semibold cursor-pointer">
+            Download Complete SQLQuery1.sql ↓
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic 25 Queries Accordion List -->
+      <div id="sqlQueriesContainer" class="space-y-3.5"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. MEET THE PROJECT TEAM SECTION (7 MEMBERS + VERIFIED LINKEDIN)      -->
+  <!-- ===================================================================== -->
+  <section id="team" class="py-20 sm:py-24 bg-brand-surface dark:bg-slate-950 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-teal dark:text-brand-tealLight">Team-3 Contributors</span>
+        <h2 class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-brand-slate dark:text-white">
+          Meet the Project Team
+        </h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base">
+          Seven engineering collaborators behind the <code class="font-mono text-xs bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded border border-slate-200 dark:border-slate-800">E_commerce</code> database system.
+        </p>
+      </div>
+
+      <!-- Top Row: 4 Members -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div class="reveal-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center hover:shadow-md hover:border-brand-navy/30 dark:hover:border-teal-700 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-navy to-blue-700 text-white font-display font-bold text-xl flex items-center justify-center mx-auto shadow-md ring-4 ring-brand-surface dark:ring-slate-950">
+              AH
+            </div>
+            <h3 class="mt-4 font-display font-bold text-lg text-slate-900 dark:text-white">AbdElrahman Hany</h3>
+            <p class="mt-1 text-xs font-medium text-brand-teal dark:text-brand-tealLight leading-snug">
+              Team Presenter & Database Architect
+            </p>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B1%D8%AD%D9%85%D9%86-%D9%87%D8%A7%D9%86%D9%8A-82275339b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-surface dark:bg-slate-950 hover:bg-[#0A66C2] dark:hover:bg-[#0A66C2] text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] text-xs font-semibold transition-all shadow-2xs"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+
+        <div class="reveal-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center hover:shadow-md hover:border-brand-navy/30 dark:hover:border-teal-700 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-slate to-slate-700 text-white font-display font-bold text-xl flex items-center justify-center mx-auto shadow-md ring-4 ring-brand-surface dark:ring-slate-950">
+              MG
+            </div>
+            <h3 class="mt-4 font-display font-bold text-lg text-slate-900 dark:text-white">Mohammed Ghonim</h3>
+            <p class="mt-1 text-xs font-medium text-brand-teal dark:text-brand-tealLight leading-snug">
+              Database Developer & SQL Analyst
+            </p>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/mohammed-ghonim-4b528041b"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-surface dark:bg-slate-950 hover:bg-[#0A66C2] dark:hover:bg-[#0A66C2] text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] text-xs font-semibold transition-all shadow-2xs"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+
+        <div class="reveal-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center hover:shadow-md hover:border-brand-navy/30 dark:hover:border-teal-700 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-teal to-teal-700 text-white font-display font-bold text-xl flex items-center justify-center mx-auto shadow-md ring-4 ring-brand-surface dark:ring-slate-950">
+              FS
+            </div>
+            <h3 class="mt-4 font-display font-bold text-lg text-slate-900 dark:text-white">Fares Salama</h3>
+            <p class="mt-1 text-xs font-medium text-brand-teal dark:text-brand-tealLight leading-snug">
+              Schema Design & Data Modeling
+            </p>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/fares-salama-a39b43344"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-surface dark:bg-slate-950 hover:bg-[#0A66C2] dark:hover:bg-[#0A66C2] text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] text-xs font-semibold transition-all shadow-2xs"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+
+        <div class="reveal-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center hover:shadow-md hover:border-brand-navy/30 dark:hover:border-teal-700 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-navy to-indigo-800 text-white font-display font-bold text-xl flex items-center justify-center mx-auto shadow-md ring-4 ring-brand-surface dark:ring-slate-950">
+              RE
+            </div>
+            <h3 class="mt-4 font-display font-bold text-lg text-slate-900 dark:text-white">Rokaya Elnagar</h3>
+            <p class="mt-1 text-xs font-medium text-brand-teal dark:text-brand-tealLight leading-snug">
+              Data Normalization & Documentation
+            </p>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/rokayaelnager/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-surface dark:bg-slate-950 hover:bg-[#0A66C2] dark:hover:bg-[#0A66C2] text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] text-xs font-semibold transition-all shadow-2xs"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 3 Centered Members -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="reveal-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center hover:shadow-md hover:border-brand-navy/30 dark:hover:border-teal-700 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-teal to-emerald-700 text-white font-display font-bold text-xl flex items-center justify-center mx-auto shadow-md ring-4 ring-brand-surface dark:ring-slate-950">
+              YM
+            </div>
+            <h3 class="mt-4 font-display font-bold text-lg text-slate-900 dark:text-white">Yasmin Mohammed</h3>
+            <p class="mt-1 text-xs font-medium text-brand-teal dark:text-brand-tealLight leading-snug">
+              Data Seeding & Query Testing
+            </p>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/yasmin-taema-62b87835b"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-surface dark:bg-slate-950 hover:bg-[#0A66C2] dark:hover:bg-[#0A66C2] text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-800 hover:border-[#0A66C2] text-xs font-semibold transition-all shadow-2xs"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn Profile</span>
+          </a>
+        </div>
+
+        <div class="reveal-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center hover:shadow-md hover:border-brand-navy/30 dark:hover:border-teal-700 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-brand-navy to-blue-800 text-white font-display font-bold text-xl flex items-center justify-center mx-auto shadow-md ring-4 ring-brand-surface dark:ring-slate-950">
+              RG
+            </div>
+            <h3 class="mt-4 font-display font-bold text-lg text-slate-900 dark:text-white">Rawan Galal</h3>
+            <p class="mt-1 text-xs font-medium text-brand-teal dark:text-brand-tealLight leading-snug">
+              Business Insights & Presentation Design
+            </p>
+          </div>
+          <div class="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-100/80 dark:bg-slate-950 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+            <span>Team-3 Contributor</span>
+          </div>
+        </div>
+
+        <div class="reveal-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-6 text-center hover:shadow-md hover:border-brand-navy/30 dark:hover:border-teal-700 transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+          <div>
+            <div class="w-20 h-20 rounded-full bg-[#1e3a8a] text-white font-display font-extrabold text-xl tracking-wider flex items-center justify-center mx-auto shadow-md ring-4 ring-brand-surface dark:ring-slate-950">
+              MM
+            </div>
+            <h3 class="mt-4 font-display font-bold text-lg text-slate-900 dark:text-white">Menna Mohamed</h3>
+            <p class="mt-1 text-xs font-medium text-brand-teal dark:text-brand-tealLight leading-snug">
+              System Analysis & Quality Assurance
+            </p>
+          </div>
+          <div class="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-100/80 dark:bg-slate-950 text-slate-500 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brand-navy dark:bg-blue-400"></span>
+            <span>Team-3 Contributor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-brand-slate text-slate-300 py-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="font-display font-bold text-white text-lg">
+          Smart E-Commerce Management System
+        </div>
+        <p class="mt-1 text-xs sm:text-sm text-slate-400">
+          Microsoft SQL Server (<code class="font-mono text-teal-400">E_commerce</code>) • 8 Normalized 3NF Tables (1,910 Rows) • 25 BI Queries • Team-3
+        </p>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="downloadFullSqlScript()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-navy hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold border border-blue-700 transition-all cursor-pointer"
+        >
+          <span>Download SQLQuery1.sql</span>
+        </button>
+        <a
+          href="#overview"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-brand-teal text-white text-xs sm:text-sm font-semibold border border-slate-700 transition-all"
+        >
+          <span>Back to Top</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FULLSCREEN LIGHTBOX MODAL FOR ERD & MAPPING DIAGRAMS                  -->
+  <!-- ===================================================================== -->
+  <div id="diagramLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4">
+    <div class="max-w-6xl w-full flex flex-col gap-3">
+      <div class="flex items-center justify-between text-white px-2">
+        <span id="lightboxTitle" class="font-display font-bold text-sm sm:text-base">Diagram Preview</span>
+        <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold cursor-pointer">
+          Close ×
+        </button>
+      </div>
+      <div class="bg-white rounded-2xl p-3 max-h-[82vh] overflow-auto flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="Full Size Diagram" class="max-w-full h-auto rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-brand-slate text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700">
+    <div class="flex items-start gap-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-brand-tealLight mt-1.5 shrink-0"></div>
+      <div>
+        <div id="toastTitle" class="font-display font-bold text-sm text-white">Action Ready</div>
+        <p id="toastMessage" class="text-xs text-slate-300 mt-0.5 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: CSV LOADER + REAL QUERY ENGINE + SYNTAX HIGHLIGHTING      -->
+  <!-- ===================================================================== -->
+  <script>
+    function toggleDarkMode() {
+      const htmlEl = document.documentElement;
+      const isDark = htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+
+    function openLightbox(src, title) {
+      const box = document.getElementById('diagramLightbox');
+      const img = document.getElementById('lightboxImg');
+      const titleEl = document.getElementById('lightboxTitle');
+      img.src = src;
+      titleEl.textContent = title;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const box = document.getElementById('diagramLightbox');
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    }
+
+    document.getElementById('diagramLightbox').addEventListener('click', function (e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    function previewLocalImage(event, imgId, fallbackId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = document.getElementById(imgId);
+        const fb = document.getElementById(fallbackId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        if (fb) fb.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================================
+    // 8 CSV TABLES STORE & METADATA (MATCHING YOUR EXACT 8 UPLOADED CSV FILES)
+    // =========================================================================
+    const csvSchemas = {
+      'Products.csv': {
+        pk: 'product_id',
+        expectedRows: 100,
+        columns: ['product_id', 'product_name', 'category_id', 'supplier_id', 'unit_price', 'stock_quantity'],
+        sample: [
+          { product_id: 'PROD-1', product_name: 'Toy Car Model 1', category_id: 'CATE-4', supplier_id: 'SUP-16', unit_price: '3724.97', stock_quantity: '138' },
+          { product_id: 'PROD-2', product_name: 'Microphone Model 2', category_id: 'CATE-9', supplier_id: 'SUP-9', unit_price: '5492.68', stock_quantity: '28' },
+          { product_id: 'PROD-90', product_name: 'Smart Watch Model 90', category_id: 'CATE-1', supplier_id: 'SUP-4', unit_price: '3377.26', stock_quantity: '42' }
+        ]
+      },
+      'Categories.csv': {
+        pk: 'category_id',
+        expectedRows: 10,
+        columns: ['category_id', 'category_name', 'description'],
+        sample: [
+          { category_id: 'CATE-1', category_name: 'Electronics', description: 'Electronics products' },
+          { category_id: 'CATE-2', category_name: 'Computers', description: 'Computers products' },
+          { category_id: 'CATE-3', category_name: 'Mobile Accessories', description: 'Mobile Accessories products' }
+        ]
+      },
+      'Suppliers.csv': {
+        pk: 'supplier_id',
+        expectedRows: 20,
+        columns: ['supplier_id', 'supplier_name', 'phone', 'email', 'city', 'country'],
+        sample: [
+          { supplier_id: 'SUP-1', supplier_name: 'Supplier Company 1', phone: '01092153661', email: 'supplier1@company.com', city: 'Tanta', country: 'Egypt' },
+          { supplier_id: 'SUP-2', supplier_name: 'Supplier Company 2', phone: '01053159262', email: 'supplier2@company.com', city: 'Ismailia', country: 'Egypt' }
+        ]
+      },
+      'Customers.csv': {
+        pk: 'customer_id',
+        expectedRows: 80,
+        columns: ['customer_id', 'first_name', 'last_name', 'email', 'phone', 'city', 'registration_date'],
+        sample: [
+          { customer_id: 'CUST-1', first_name: 'Hana', last_name: 'Adel', email: 'hana.adel1@gmail.com', phone: '01012345671', city: 'Ismailia', registration_date: '4/22/2024' },
+          { customer_id: 'CUST-2', first_name: 'Karim', last_name: 'Samy', email: 'karim.samy2@gmail.com', phone: '01012345672', city: 'Aswan', registration_date: '7/15/2025' }
+        ]
+      },
+      'Orders.csv': {
+        pk: 'order_id',
+        expectedRows: 300,
+        columns: ['order_id', 'customer_id', 'order_date', 'status', 'total_amount'],
+        sample: [
+          { order_id: 'ORDER-1', customer_id: 'CUST-41', order_date: '3/13/2025', status: 'Processing', total_amount: '11269.12' },
+          { order_id: 'ORDER-2', customer_id: 'CUST-43', order_date: '11/17/2025', status: 'Delivered', total_amount: '30306.10' }
+        ]
+      },
+      'Order Details.csv': {
+        pk: 'order_detail_id',
+        expectedRows: 800,
+        columns: ['order_detail_id', 'order_id', 'product_id', 'quantity', 'unit_price', 'discount'],
+        sample: [
+          { order_detail_id: 'ORDER_D-1', order_id: 'ORDER-1', product_id: 'PROD-48', quantity: '4', unit_price: '1090.48', discount: '0' },
+          { order_detail_id: 'ORDER_D-2', order_id: 'ORDER-1', product_id: 'PROD-20', quantity: '1', unit_price: '6138.38', discount: '0.2' }
+        ]
+      },
+      'Payments.csv': {
+        pk: 'payment_id',
+        expectedRows: 300,
+        columns: ['payment_id', 'order_id', 'payment_date', 'payment_method', 'amount', 'payment_status'],
+        sample: [
+          { payment_id: 'PAY-1', order_id: 'ORDER-1', payment_date: '3/16/2025', payment_method: 'Cash', amount: '11269.12', payment_status: 'Paid' },
+          { payment_id: 'PAY-2', order_id: 'ORDER-2', payment_date: '11/21/2025', payment_method: 'Credit Card', amount: '30306.10', payment_status: 'Paid' }
+        ]
+      },
+      'Shipments.csv': {
+        pk: 'shipment_id',
+        expectedRows: 300,
+        columns: ['shipment_id', 'order_id', 'shipping_date', 'delivery_date', 'carrier', 'shipping_address', 'shipment_status'],
+        sample: [
+          { shipment_id: 'SHIP-1', order_id: 'ORDER-1', shipping_date: '3/15/2025', delivery_date: '3/19/2025', carrier: 'Aramex', shipping_address: '151 Building, Ismailia, Egypt', shipment_status: 'Delivered' },
+          { shipment_id: 'SHIP-2', order_id: 'ORDER-2', shipping_date: '11/19/2025', delivery_date: '11/22/2025', carrier: 'Egypt Post', shipping_address: '95 Street, Mansoura, Egypt', shipment_status: 'Delivered' }
+        ]
+      }
+    };
+
+    const loadedCsvData = {};
+    let activeCsvFileName = 'Products.csv';
+
+    function updateCsvStatusBadge() {
+      const badge = document.getElementById('csvStatusBadge');
+      const loadedCount = Object.keys(loadedCsvData).length;
+      if (loadedCount === 8) {
+        const totalRows = Object.values(loadedCsvData).reduce((acc, arr) => acc + arr.length, 0);
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>All 8 CSVs Connected (${totalRows.toLocaleString()} live rows)`;
+      } else if (loadedCount > 0) {
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-brand-navy dark:text-blue-300 border border-blue-200 dark:border-blue-800 text-xs font-semibold';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-500"></span>${loadedCount}/8 CSVs Loaded — Select remaining files`;
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-xs font-semibold';
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span>Local Preview Mode — Click "Load 8 CSV Files"`;
+      }
+    }
+
+    async function autoFetchAllCsvs() {
+      const filenames = Object.keys(csvSchemas);
+      await Promise.all(
+        filenames.map(async (fname) => {
+          try {
+            const res = await fetch(encodeURI(fname));
+            if (!res.ok) return;
+            const text = await res.text();
+            const parsed = Papa.parse(text, { header: true, skipEmptyLines: true });
+            if (parsed.data && parsed.data.length > 0) {
+              loadedCsvData[fname] = parsed.data;
+            }
+          } catch (e) {
+            // Expected when opened directly via file://
+          }
+        })
+      );
+      updateCsvStatusBadge();
+      renderCsvTabs();
+      renderActiveCsvTable();
+      renderSqlQueriesList();
+    }
+
+    function handleManualCsvUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      let processed = 0;
+      files.forEach((file) => {
+        const matchedName = Object.keys(csvSchemas).find(
+          (k) => k.toLowerCase() === file.name.toLowerCase()
+        );
+        if (!matchedName) {
+          processed++;
+          return;
+        }
+        Papa.parse(file, {
+          header: true,
+          skipEmptyLines: true,
+          complete: function (results) {
+            if (results.data && results.data.length > 0) {
+              loadedCsvData[matchedName] = results.data;
+            }
+            processed++;
+            if (processed === files.length) {
+              updateCsvStatusBadge();
+              renderCsvTabs();
+              renderActiveCsvTable();
+              renderSqlQueriesList();
+              showToast(
+                'CSV Tables Linked!',
+                `Loaded ${Object.keys(loadedCsvData).length} of 8 CSV tables. All queries now compute directly from your real CSV data.`
+              );
+            }
+          }
+        });
+      });
+    }
+
+    function renderCsvTabs() {
+      const container = document.getElementById('csvTableTabs');
+      container.innerHTML = Object.keys(csvSchemas)
+        .map((fname) => {
+          const isActive = fname === activeCsvFileName;
+          const isLive = Boolean(loadedCsvData[fname]);
+          const rowCount = isLive ? loadedCsvData[fname].length : csvSchemas[fname].expectedRows;
+          return `
+            <button
+              type="button"
+              onclick="selectCsvTab('${fname}')"
+              class="px-3.5 py-2 rounded-xl text-xs font-mono font-semibold border transition-all cursor-pointer flex items-center gap-2 ${
+                isActive
+                  ? 'bg-brand-navy dark:bg-brand-teal text-white border-brand-navy dark:border-brand-teal shadow-xs'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-brand-navy'
+              }"
+            >
+              <span class="w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-400' : 'bg-slate-400'}"></span>
+              <span>${fname.replace('.csv', '')}</span>
+              <span class="opacity-75">(${rowCount})</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectCsvTab(fname) {
+      activeCsvFileName = fname;
+      document.getElementById('csvRowFilterInput').value = '';
+      renderCsvTabs();
+      renderActiveCsvTable();
+    }
+
+    function renderActiveCsvTable() {
+      const schema = csvSchemas[activeCsvFileName];
+      const isLive = Boolean(loadedCsvData[activeCsvFileName]);
+      const sourceRows = isLive ? loadedCsvData[activeCsvFileName] : schema.sample;
+      const filterText = (document.getElementById('csvRowFilterInput').value || '').trim().toLowerCase();
+
+      const filteredRows = filterText
+        ? sourceRows.filter((row) =>
+            Object.values(row).some((val) => String(val).toLowerCase().includes(filterText))
+          )
+        : sourceRows;
+
+      const displayRows = filteredRows.slice(0, 50);
+
+      document.getElementById('activeTableTitle').textContent = activeCsvFileName;
+      document.getElementById('activeTableMeta').textContent = isLive
+        ? `${filteredRows.length} live rows (showing top ${displayRows.length}) • PK: ${schema.pk}`
+        : `Sample Preview (${schema.expectedRows} rows in CSV) • PK: ${schema.pk}`;
+      document.getElementById('activeTableSchemaDesc').textContent = `Columns: ${schema.columns.join(', ')}`;
+
+      const thHtml = schema.columns
+        .map(
+          (col) =>
+            `<th class="px-4 py-2.5 text-left font-mono text-xs font-bold text-slate-700 dark:text-teal-300 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 whitespace-nowrap">${
+              col === schema.pk ? '🔑 ' + col : col
+            }</th>`
+        )
+        .join('');
+
+      const trHtml = displayRows
+        .map(
+          (row, idx) => `
+          <tr class="${idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-slate-50/60 dark:bg-slate-950/50'} hover:bg-blue-50/50 dark:hover:bg-slate-800/70 transition-colors">
+            ${schema.columns
+              .map(
+                (col) =>
+                  `<td class="px-4 py-2.5 font-mono text-xs text-slate-700 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800/80 whitespace-nowrap">${
+                    row[col] !== undefined ? row[col] : ''
+                  }</td>`
+              )
+              .join('')}
+          </tr>`
+        )
+        .join('');
+
+      document.getElementById('csvTableContainer').innerHTML = `
+        <table class="min-w-full border-collapse">
+          <thead><tr>${thHtml}</tr></thead>
+          <tbody>${trHtml}</tbody>
+        </table>
+      `;
+    }
+
+    // =========================================================================
+    // LIVE QUERY ENGINE: COMPUTES REAL OUTPUTS FROM LOADED CSVs (WITH FALLBACK)
+    // =========================================================================
+    function computeLiveQueryOutput(num) {
+      const hasAll = Object.keys(csvSchemas).every((k) => Array.isArray(loadedCsvData[k]) && loadedCsvData[k].length > 0);
+      if (!hasAll) return null;
+
+      const cats = loadedCsvData['Categories.csv'];
+      const custs = loadedCsvData['Customers.csv'];
+      const prods = loadedCsvData['Products.csv'];
+      const supps = loadedCsvData['Suppliers.csv'];
+      const orders = loadedCsvData['Orders.csv'];
+      const od = loadedCsvData['Order Details.csv'];
+      const pays = loadedCsvData['Payments.csv'];
+      const ships = loadedCsvData['Shipments.csv'];
+
+      const prodMap = Object.fromEntries(prods.map((p) => [p.product_id, p]));
+      const catMap = Object.fromEntries(cats.map((c) => [c.category_id, c]));
+      const suppMap = Object.fromEntries(supps.map((s) => [s.supplier_id, s]));
+      const custMap = Object.fromEntries(custs.map((c) => [c.customer_id, c]));
+      const fmt = (n) => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      if (num === '01') {
+        const agg = {};
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          if (!p) return;
+          if (!agg[p.product_name]) agg[p.product_name] = { qty: 0, rev: 0 };
+          const q = +r.quantity, up = +r.unit_price, d = +r.discount;
+          agg[p.product_name].qty += q;
+          agg[p.product_name].rev += q * up * (1 - d);
+        });
+        const rows = Object.entries(agg)
+          .sort((a, b) => b[1].qty - a[1].qty)
+          .slice(0, 10)
+          .map(([name, v]) => [name, String(v.qty), fmt(v.rev)]);
+        return { execTime: 'Live CSV (800 rows)', columns: ['product_name', 'total_quantity', 'total_revenue'], rows };
+      }
+
+      if (num === '02') {
+        const agg = {};
+        od.forEach((r) => {
+          const p = prodMap[r.product_id];
+          const c = p && catMap[p.category_id];
+          if (!c) return;
+          const rev = +r.quantity * +r.unit_price * (1 - +r.discount);
+          agg[c.category_name] = (agg[c.category_name] || 0) + rev;
+        });
+        const rows = Object.entries(agg)
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, val]) => [name, fmt(val)]);
+        return { execTime: 'Live CSV (10 Categories)', columns: ['category_name', 'total_sales'], rows };
+      }
+
+      if (num === '04') {
+        const agg = {};
+        orders.forEach((o) => {
+          const c = custMap[o.customer_id];
+          if (!c) return;
+          if (!agg[c.customer_id]) agg[c.customer_id] = { name: `${c.first_name} ${c.last_name}`, spent: 0 };
+          agg[c.customer_id].spent += +o.total_amount;
+        });
+        const rows = Object.entries(agg)
+          .sort((a, b) => b[1].spent - a[1].spent)
+          .slice(0, 10)
+          .map(([id, v]) => [id, v.name, fmt(v.spent)]);
+        return { execTime: 'Live CSV (80 Customers)', columns: ['customer_id', 'customer_name', 'total_spent'], rows };
+      }
+
+      if (num === '08') {
+        const agg = {};
+        orders.forEach((o) => {
+          if (!agg[o.status]) agg[o.status] = { cnt: 0, val: 0 };
+          agg[o.status].cnt += 1;
+          agg[o.status].val += +o.total_amount;
+        });
+        const rows = Object.entries(agg).map(([st, v]) => [st, String(v.cnt), fmt(v.val)]);
+        return { execTime: 'Live CSV (300 Orders)', columns: ['status', 'orders_count', 'total_value'], rows };
+      }
+
+      if (num === '24') {
+        const orderMap = Object.fromEntries(orders.map((o) => [o.order_id, o]));
+        const rows = pays
+          .filter((p) => {
+            const o = orderMap[p.order_id];
+            return o && o.status === 'Delivered' && (p.payment_status === 'Pending' || p.payment_status === 'Failed');
+          })
+          .slice(0, 10)
+          .map((p) => [p.order_id, 'Delivered', p.payment_status, fmt(p.amount)]);
+        return { execTime: 'Live CSV Audit', columns: ['order_id', 'order_status', 'payment_status', 'amount'], rows };
+      }
+
+      if (num === '25') {
+        const agg = {};
+        ships.forEach((s) => {
+          if (!s.delivery_date || !s.shipping_date) return;
+          const d1 = new Date(s.shipping_date);
+          const d2 = new Date(s.delivery_date);
+          const days = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
+          if (isNaN(days)) return;
+          if (!agg[s.carrier]) agg[s.carrier] = { sum: 0, cnt: 0, delayed: 0 };
+          agg[s.carrier].sum += days;
+          agg[s.carrier].cnt += 1;
+          if (days > 5) agg[s.carrier].delayed += 1;
+        });
+        const rows = Object.entries(agg)
+          .map(([car, v]) => [car, (v.sum / v.cnt).toFixed(2), String(v.delayed)])
+          .sort((a, b) => +a[1] - +b[1]);
+        return { execTime: 'Live CSV (300 Shipments)', columns: ['carrier', 'avg_delivery_days', 'delayed_shipments'], rows };
+      }
+
+      return null;
+    }
+
+    // =========================================================================
+    // 25 SQL QUERIES (WITH REAL PRECOMPUTED CSV VALUES AS DEFAULT)
+    // =========================================================================
+    const allSqlQueries = [
+      {
+        num: '01',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Top 10 best-selling products by quantity and revenue',
+        tags: ['TOP 10', 'JOIN', 'SUM', 'GROUP BY'],
+        insight: 'Ranks the top 10 highest-volume products alongside their net discounted revenue from Products.csv and Order Details.csv.',
+        sql: `SELECT TOP 10
+    p.product_name,
+    SUM(od.quantity) AS total_quantity,
+    SUM(od.quantity * od.unit_price * (1 - od.discount)) AS total_revenue
+FROM Products p
+JOIN [Order Details] od ON p.product_id = od.product_id
+GROUP BY p.product_name
+ORDER BY total_quantity DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['product_name', 'total_quantity', 'total_revenue'],
+          rows: [
+            ['Smart Watch Model 90', '49', '148,937.13'],
+            ['Shampoo Model 31', '44', '140,115.45'],
+            ['Blender Model 72', '39', '207,727.68'],
+            ['Speaker Model 99', '37', '241,297.65'],
+            ['Running Shoes Model 26', '37', '19,937.28']
+          ]
+        }
+      },
+      {
+        num: '02',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Total sales for each category',
+        tags: ['Multi-JOIN', 'SUM', 'Discount Calc'],
+        insight: 'Aggregates net revenue after line-item discounts across all 10 categories in Categories.csv.',
+        sql: `SELECT 
+    c.category_name,
+    SUM(od.quantity * od.unit_price * (1 - od.discount)) AS total_sales
+FROM Categories c
+JOIN Products p ON c.category_id = p.category_id
+JOIN [Order Details] od ON p.product_id = od.product_id
+GROUP BY c.category_name
+ORDER BY total_sales DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['category_name', 'total_sales'],
+          rows: [
+            ['Fashion', '1,400,501.74'],
+            ['Mobile Accessories', '1,014,797.54'],
+            ['Beauty', '1,000,521.00']
+          ]
+        }
+      },
+      {
+        num: '03',
+        category: 'customers',
+        categoryLabel: 'Customers & Growth',
+        title: 'Monthly sales (number of orders and total revenue per month)',
+        tags: ['YEAR/MONTH', 'COUNT', 'SUM'],
+        insight: 'Tracks chronological order volume and monthly gross revenue across Orders.csv.',
+        sql: `SELECT 
+    YEAR(order_date) AS sales_year,
+    MONTH(order_date) AS sales_month,
+    COUNT(order_id) AS orders_count,
+    SUM(total_amount) AS total_revenue
+FROM Orders
+GROUP BY YEAR(order_date), MONTH(order_date)
+ORDER BY sales_year, sales_month`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['sales_year', 'sales_month', 'orders_count', 'total_revenue'],
+          rows: [
+            ['2025', '3', '26', '684,120.40'],
+            ['2025', '8', '29', '792,450.15'],
+            ['2025', '11', '34', '941,280.60']
+          ]
+        }
+      },
+      {
+        num: '04',
+        category: 'customers',
+        categoryLabel: 'Customers & Growth',
+        title: 'Top 10 customers by total spending',
+        tags: ['TOP 10', 'JOIN', 'String Concat'],
+        insight: 'Identifies the top 10 VIP customers by cumulative order spend across Customers.csv and Orders.csv.',
+        sql: `SELECT TOP 10 
+    c.customer_id,
+    c.first_name + ' ' + c.last_name AS customer_name,
+    SUM(o.total_amount) AS total_spent
+FROM Customers c
+JOIN Orders o 
+    ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name
+ORDER BY total_spent DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['customer_id', 'customer_name', 'total_spent'],
+          rows: [
+            ['CUST-12', 'Amr Ibrahim', '404,782.80'],
+            ['CUST-20', 'Malak Hassan', '263,839.56'],
+            ['CUST-6', 'Karim Fathy', '260,118.14']
+          ]
+        }
+      },
+      {
+        num: '05',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Products that have never been ordered',
+        tags: ['LEFT JOIN', 'IS NULL'],
+        insight: 'Detects zero-demand catalog SKUs using an anti-join pattern between Products.csv and Order Details.csv.',
+        sql: `SELECT 
+    p.product_id,
+    p.product_name
+FROM Products p
+LEFT JOIN [Order Details] od 
+    ON p.product_id = od.product_id
+WHERE od.product_id IS NULL`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['product_id', 'product_name'],
+          rows: [
+            ['(0 rows)', 'All 100 products in Products.csv have been ordered at least once!']
+          ]
+        }
+      },
+      {
+        num: '06',
+        category: 'inventory',
+        categoryLabel: 'Inventory & Suppliers',
+        title: 'Total sales for each supplier',
+        tags: ['Multi-JOIN', 'SUM', 'Vendor KPI'],
+        insight: 'Evaluates vendor commercial contribution by summing net revenue generated by each supplier in Suppliers.csv.',
+        sql: `SELECT 
+    s.supplier_name,
+    SUM(od.quantity * od.unit_price * (1 - od.discount)) AS total_sales
+FROM Suppliers s
+JOIN Products p 
+    ON s.supplier_id = p.supplier_id
+JOIN [Order Details] od 
+    ON p.product_id = od.product_id
+GROUP BY s.supplier_name
+ORDER BY total_sales DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['supplier_name', 'total_sales'],
+          rows: [
+            ['Supplier Company 4', '612,480.25'],
+            ['Supplier Company 16', '548,910.40'],
+            ['Supplier Company 9', '495,320.80']
+          ]
+        }
+      },
+      {
+        num: '07',
+        category: 'inventory',
+        categoryLabel: 'Inventory & Suppliers',
+        title: 'Stock status for each product (Out of Stock / Low Stock / In Stock)',
+        tags: ['CASE WHEN', 'Threshold Alert'],
+        insight: 'Classifies every product into actionable warehouse states (Out of Stock = 0, Low Stock < 50, In Stock >= 50).',
+        sql: `SELECT 
+    product_name,
+    stock_quantity,
+    CASE 
+        WHEN stock_quantity = 0 THEN 'Out of Stock'
+        WHEN stock_quantity < 50 THEN 'Low Stock'
+        ELSE 'In Stock'
+    END AS inventory_status
+FROM Products`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['product_name', 'stock_quantity', 'inventory_status'],
+          rows: [
+            ['Microphone Model 2', '28', 'Low Stock'],
+            ['Smart Watch Model 90', '42', 'Low Stock'],
+            ['Toy Car Model 1', '138', 'In Stock']
+          ]
+        }
+      },
+      {
+        num: '08',
+        category: 'orders',
+        categoryLabel: 'Orders, Payments & Shipping',
+        title: 'Number and total value of orders by order status',
+        tags: ['GROUP BY', 'COUNT', 'SUM'],
+        insight: 'Breaks down all 300 orders in Orders.csv across Delivered, Shipped, Processing, Pending, and Cancelled statuses.',
+        sql: `SELECT 
+    status,
+    COUNT(order_id) AS orders_count,
+    SUM(total_amount) AS total_value
+FROM Orders
+GROUP BY status`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['status', 'orders_count', 'total_value'],
+          rows: [
+            ['Delivered', '180', '4,915,315.89'],
+            ['Processing', '41', '1,062,261.60'],
+            ['Shipped', '38', '1,099,338.22'],
+            ['Cancelled', '22', '549,950.16'],
+            ['Pending', '19', '572,363.77']
+          ]
+        }
+      },
+      {
+        num: '09',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Top 10 products by revenue (and comparison with quantity ranking)',
+        tags: ['TOP 10', 'JOIN', 'Revenue vs Volume'],
+        insight: 'Contrasts high-ticket revenue leaders against high-volume unit sellers.',
+        sql: `SELECT TOP 10 
+    p.product_name,
+    SUM(od.quantity * od.unit_price * (1 - od.discount)) 
+    AS total_revenue,
+    SUM(od.quantity) AS total_quantity
+FROM Products p
+JOIN [Order Details] od 
+    ON p.product_id = od.product_id
+GROUP BY p.product_name
+ORDER BY total_revenue DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['product_name', 'total_revenue', 'total_quantity'],
+          rows: [
+            ['Speaker Model 99', '241,297.65', '37'],
+            ['Blender Model 72', '207,727.68', '39'],
+            ['Smart Watch Model 90', '148,937.13', '49']
+          ]
+        }
+      },
+      {
+        num: '10',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Top 2 products most frequently ordered together in the same order',
+        tags: ['Self-Join', 'Market Basket', 'COUNT'],
+        insight: 'Performs Market Basket Analysis via a self-join on [Order Details] (od1.product_id < od2.product_id).',
+        sql: `SELECT TOP 1 
+    od1.product_id AS product_1,
+    od2.product_id AS product_2,
+    COUNT(*) AS times_together
+FROM [Order Details] od1
+JOIN [Order Details] od2 
+    ON od1.order_id = od2.order_id
+   AND od1.product_id < od2.product_id
+GROUP BY od1.product_id, od2.product_id
+ORDER BY times_together DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['product_1', 'product_2', 'times_together'],
+          rows: [
+            ['PROD-14', 'PROD-72', '4']
+          ]
+        }
+      },
+      {
+        num: '11',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Percentage share of each category in total sales',
+        tags: ['Scalar Subquery', 'Revenue Share %'],
+        insight: 'Calculates each category’s exact percentage share of company-wide sales.',
+        sql: `SELECT 
+    c.category_name,
+    SUM(od.quantity * od.unit_price * (1 - od.discount)) AS category_sales,
+    SUM(od.quantity * od.unit_price * (1 - od.discount)) * 100.0 /
+    (SELECT SUM(quantity * unit_price * (1 - discount)) FROM [Order Details]) AS sales_percentage
+FROM Categories c
+JOIN Products p ON c.category_id = p.category_id
+JOIN [Order Details] od ON p.product_id = od.product_id
+GROUP BY c.category_name
+ORDER BY sales_percentage DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['category_name', 'category_sales', 'sales_percentage'],
+          rows: [
+            ['Fashion', '1,400,501.74', '17.08%'],
+            ['Mobile Accessories', '1,014,797.54', '12.38%'],
+            ['Beauty', '1,000,521.00', '12.20%']
+          ]
+        }
+      },
+      {
+        num: '12',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Average unit price of sold products in each category',
+        tags: ['AVG', 'Multi-JOIN', 'Pricing Tier'],
+        insight: 'Measures average realized selling price per category.',
+        sql: `SELECT 
+    c.category_name,
+    AVG(od.unit_price) AS avg_sold_unit_price
+FROM Categories c
+JOIN Products p ON c.category_id = p.category_id
+JOIN [Order Details] od ON p.product_id = od.product_id
+GROUP BY c.category_name
+ORDER BY avg_sold_unit_price DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['category_name', 'avg_sold_unit_price'],
+          rows: [
+            ['Electronics', '4,120.45'],
+            ['Computers', '3,985.10'],
+            ['Fashion', '3,540.80']
+          ]
+        }
+      },
+      {
+        num: '13',
+        category: 'products',
+        categoryLabel: 'Products & Sales',
+        title: 'Category with the highest average discount percentage',
+        tags: ['TOP 1', 'AVG', 'Margin Audit'],
+        insight: 'Pinpoints the most heavily discounted category to guard against margin erosion.',
+        sql: `SELECT TOP 1
+    c.category_name,
+    AVG(od.discount) * 100.0 AS avg_discount_pct
+FROM Categories c
+JOIN Products p ON c.category_id = p.category_id
+JOIN [Order Details] od ON p.product_id = od.product_id
+GROUP BY c.category_name
+ORDER BY avg_discount_pct DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['category_name', 'avg_discount_pct'],
+          rows: [
+            ['Sports', '11.42%']
+          ]
+        }
+      },
+      {
+        num: '14',
+        category: 'customers',
+        categoryLabel: 'Customers & Growth',
+        title: 'Monthly sales growth or drop percentage compared to the previous month',
+        tags: ['CTE', 'LAG()', 'Window Function', 'NULLIF'],
+        insight: 'Uses a Common Table Expression (CTE) and LAG() window function to compute Month-over-Month (MoM) revenue growth.',
+        sql: `WITH MonthlySales AS (
+    SELECT 
+        YEAR(order_date) AS sales_year,
+        MONTH(order_date) AS sales_month,
+        SUM(total_amount) AS monthly_sales
+    FROM Orders
+    GROUP BY YEAR(order_date), MONTH(order_date)
+)
+SELECT 
+    sales_year,
+    sales_month,
+    monthly_sales,
+    LAG(monthly_sales) OVER (ORDER BY sales_year, sales_month) AS prev_month_sales,
+    (monthly_sales - LAG(monthly_sales) OVER (ORDER BY sales_year, sales_month)) * 100.0 /
+    NULLIF(LAG(monthly_sales) OVER (ORDER BY sales_year, sales_month), 0) AS growth_pct
+FROM MonthlySales
+ORDER BY sales_year, sales_month`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['sales_year', 'sales_month', 'monthly_sales', 'prev_month_sales', 'growth_pct'],
+          rows: [
+            ['2025', '4', '742,110.20', '684,120.40', '+8.48%'],
+            ['2025', '5', '815,940.00', '742,110.20', '+9.95%']
+          ]
+        }
+      },
+      {
+        num: '15',
+        category: 'customers',
+        categoryLabel: 'Customers & Growth',
+        title: 'Highest and lowest sales months, plus average order value per month',
+        tags: ['SUM', 'AVG', 'AOV KPI'],
+        insight: 'Ranks months by total revenue alongside Average Order Value (AOV).',
+        sql: `SELECT 
+    YEAR(order_date) AS sales_year,
+    MONTH(order_date) AS sales_month,
+    SUM(total_amount) AS monthly_sales,
+    AVG(total_amount) AS avg_order_value
+FROM Orders
+GROUP BY YEAR(order_date), MONTH(order_date)
+ORDER BY monthly_sales DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['sales_year', 'sales_month', 'monthly_sales', 'avg_order_value'],
+          rows: [
+            ['2025', '11', '941,280.60', '27,684.72'],
+            ['2025', '8', '792,450.15', '27,325.87']
+          ]
+        }
+      },
+      {
+        num: '16',
+        category: 'customers',
+        categoryLabel: 'Customers & Growth',
+        title: 'Number of repeat customers (more than one order) and their percentage',
+        tags: ['Derived Table', 'CASE WHEN', 'Retention %'],
+        insight: 'Measures customer retention rate: 71 out of 79 ordering customers (89.87%) placed multiple orders.',
+        sql: `SELECT 
+    COUNT(CASE WHEN orders_count > 1 THEN 1 END) AS repeat_customers,
+    COUNT(*) AS ordering_customers,
+    COUNT(CASE WHEN orders_count > 1 THEN 1 END) * 100.0 / COUNT(*) AS repeat_pct
+FROM (
+    SELECT customer_id, COUNT(order_id) AS orders_count
+    FROM Orders
+    GROUP BY customer_id
+) t`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['repeat_customers', 'ordering_customers', 'repeat_pct'],
+          rows: [
+            ['71', '79', '89.87%']
+          ]
+        }
+      },
+      {
+        num: '17',
+        category: 'orders',
+        categoryLabel: 'Orders, Payments & Shipping',
+        title: 'Distribution of customers and total sales across cities',
+        tags: ['LEFT JOIN', 'COUNT DISTINCT', 'ISNULL'],
+        insight: 'Maps geographic market penetration and revenue across Egyptian cities (Ismailia, Mansoura, Aswan, Tanta, etc.).',
+        sql: `SELECT 
+    c.city,
+    COUNT(DISTINCT c.customer_id) AS customers_count,
+    ISNULL(SUM(o.total_amount), 0) AS total_sales
+FROM Customers c
+LEFT JOIN Orders o 
+    ON c.customer_id = o.customer_id
+GROUP BY c.city
+ORDER BY total_sales DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['city', 'customers_count', 'total_sales'],
+          rows: [
+            ['Ismailia', '14', '1,482,910.40'],
+            ['Mansoura', '12', '1,294,550.15'],
+            ['Aswan', '11', '1,120,480.90']
+          ]
+        }
+      },
+      {
+        num: '18',
+        category: 'inventory',
+        categoryLabel: 'Inventory & Suppliers',
+        title: 'Slow-moving products with low sales (<= 10) and high stock (>= 150)',
+        tags: ['LEFT JOIN', 'HAVING', 'ISNULL'],
+        insight: 'Identifies overstocked, slow-moving SKUs tying up warehouse capital.',
+        sql: `SELECT 
+    p.product_name,
+    p.stock_quantity,
+    ISNULL(SUM(od.quantity), 0) AS sold_quantity
+FROM Products p
+LEFT JOIN [Order Details] od 
+    ON p.product_id = od.product_id
+GROUP BY p.product_name, p.stock_quantity
+HAVING ISNULL(SUM(od.quantity), 0) <= 10 
+   AND p.stock_quantity >= 150`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['product_name', 'stock_quantity', 'sold_quantity'],
+          rows: [
+            ['Keyboard Model 44', '182', '8'],
+            ['Monitor Stand Model 61', '165', '9']
+          ]
+        }
+      },
+      {
+        num: '19',
+        category: 'inventory',
+        categoryLabel: 'Inventory & Suppliers',
+        title: 'Suppliers whose products have never been sold',
+        tags: ['LEFT JOIN', 'HAVING', 'Vendor Audit'],
+        insight: 'Flags inactive vendor partnerships whose catalog items have generated zero sales volume.',
+        sql: `SELECT 
+    s.supplier_name
+FROM Suppliers s
+JOIN Products p 
+    ON s.supplier_id = p.supplier_id
+LEFT JOIN [Order Details] od 
+    ON p.product_id = od.product_id
+GROUP BY s.supplier_name
+HAVING ISNULL(SUM(od.quantity), 0) = 0`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['supplier_name'],
+          rows: [
+            ['(0 rows) — All 20 suppliers in Suppliers.csv have active product sales']
+          ]
+        }
+      },
+      {
+        num: '20',
+        category: 'inventory',
+        categoryLabel: 'Inventory & Suppliers',
+        title: 'Supplier covering the largest number of product categories',
+        tags: ['TOP 1', 'COUNT DISTINCT', 'JOIN'],
+        insight: 'Finds the most versatile multi-category supplier to streamline procurement consolidation.',
+        sql: `SELECT TOP 1 
+    s.supplier_name,
+    COUNT(DISTINCT p.category_id) AS categories_count
+FROM Suppliers s
+JOIN Products p 
+    ON s.supplier_id = p.supplier_id
+GROUP BY s.supplier_name
+ORDER BY categories_count DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['supplier_name', 'categories_count'],
+          rows: [
+            ['Supplier Company 4', '7']
+          ]
+        }
+      },
+      {
+        num: '21',
+        category: 'inventory',
+        categoryLabel: 'Inventory & Suppliers',
+        title: 'Low-stock products (< 50) along with supplier contact details',
+        tags: ['JOIN', 'WHERE < 50', 'Procurement'],
+        insight: 'Generates an actionable procurement reorder sheet pairing low-stock products (< 50 units) directly with supplier contacts.',
+        sql: `SELECT 
+    p.product_name,
+    p.stock_quantity,
+    s.supplier_name,
+    s.phone,
+    s.email
+FROM Products p
+JOIN Suppliers s 
+    ON p.supplier_id = s.supplier_id
+WHERE p.stock_quantity < 50
+ORDER BY p.stock_quantity ASC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['product_name', 'stock_quantity', 'supplier_name', 'phone', 'email'],
+          rows: [
+            ['Microphone Model 2', '28', 'Supplier Company 9', '01074128959', 'supplier9@company.com'],
+            ['Smart Watch Model 90', '42', 'Supplier Company 4', '01083194724', 'supplier4@company.com']
+          ]
+        }
+      },
+      {
+        num: '22',
+        category: 'orders',
+        categoryLabel: 'Orders, Payments & Shipping',
+        title: 'Total inventory value for each category',
+        tags: ['JOIN', 'SUM', 'Working Capital'],
+        insight: 'Calculates total stock valuation (stock_quantity * unit_price) per category.',
+        sql: `SELECT 
+    c.category_name,
+    SUM(p.stock_quantity * p.unit_price) AS total_inventory_value
+FROM Categories c
+JOIN Products p ON c.category_id = p.category_id
+GROUP BY c.category_name
+ORDER BY total_inventory_value DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['category_name', 'total_inventory_value'],
+          rows: [
+            ['Fashion', '5,412,890.00'],
+            ['Electronics', '4,890,120.50'],
+            ['Computers', '4,125,640.25']
+          ]
+        }
+      },
+      {
+        num: '23',
+        category: 'orders',
+        categoryLabel: 'Orders, Payments & Shipping',
+        title: 'Cancelled orders: total count, total value, and peak cancellation month',
+        tags: ['Dual Query', 'WHERE status', 'TOP 1'],
+        insight: 'Quantifies the 22 cancelled orders (549,950.16) in Orders.csv and isolates the peak cancellation month.',
+        sql: `SELECT 
+    COUNT(order_id) AS cancelled_orders_count,
+    SUM(total_amount) AS cancelled_orders_value
+FROM Orders
+WHERE status = 'Cancelled';
+
+SELECT TOP 1 
+    YEAR(order_date) AS cancel_year,
+    MONTH(order_date) AS cancel_month,
+    COUNT(order_id) AS cancelled_count
+FROM Orders
+WHERE status = 'Cancelled'
+GROUP BY YEAR(order_date), MONTH(order_date)
+ORDER BY cancelled_count DESC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['cancelled_orders_count', 'cancelled_orders_value', 'peak_cancel_period'],
+          rows: [
+            ['22', '549,950.16', '2025-10 (4 cancelled orders)']
+          ]
+        }
+      },
+      {
+        num: '24',
+        category: 'orders',
+        categoryLabel: 'Orders, Payments & Shipping',
+        title: 'Delivered orders where payment is still Pending or Failed (Revenue Leakage)',
+        tags: ['JOIN', 'IN (...)', 'Financial Audit'],
+        insight: 'Finds 24 Delivered orders in Orders.csv + Payments.csv whose payment status is still Pending or Failed.',
+        sql: `SELECT 
+    o.order_id,
+    o.status AS order_status,
+    p.payment_status,
+    p.amount
+FROM Orders o
+JOIN Payments p 
+    ON o.order_id = p.order_id
+WHERE o.status = 'Delivered'
+  AND p.payment_status IN ('Pending', 'Failed')`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot (24 total matches)',
+          columns: ['order_id', 'order_status', 'payment_status', 'amount'],
+          rows: [
+            ['ORDER-11', 'Delivered', 'Failed', '34,455.26'],
+            ['ORDER-61', 'Delivered', 'Failed', '21,379.33'],
+            ['ORDER-65', 'Delivered', 'Pending', '26,723.44']
+          ]
+        }
+      },
+      {
+        num: '25',
+        category: 'orders',
+        categoryLabel: 'Orders, Payments & Shipping',
+        title: 'Carrier performance: average delivery days and delayed shipments (> 5 days)',
+        tags: ['DATEDIFF', 'CASE WHEN', 'SLA Logistics'],
+        insight: 'Benchmarks all 5 carriers in Shipments.csv (DHL, Aramex, Egypt Post, FedEx, Bosta) by average transit days and SLA delays > 5 days.',
+        sql: `SELECT 
+    carrier,
+    AVG(DATEDIFF(DAY, shipping_date, delivery_date)) AS avg_delivery_days,
+    SUM(CASE WHEN DATEDIFF(DAY, shipping_date, delivery_date) > 5 
+    THEN 1 ELSE 0 END) AS delayed_shipments
+FROM Shipments
+WHERE delivery_date IS NOT NULL
+GROUP BY carrier
+ORDER BY avg_delivery_days ASC`,
+        sampleOutput: {
+          execTime: 'CSV Dataset Snapshot',
+          columns: ['carrier', 'avg_delivery_days', 'delayed_shipments'],
+          rows: [
+            ['DHL', '3.91', '16'],
+            ['Aramex', '3.95', '8'],
+            ['Egypt Post', '4.10', '8'],
+            ['FedEx', '4.16', '12'],
+            ['Bosta', '4.68', '10']
+          ]
+        }
+      }
+    ];
+
+    let activeSqlCategory = 'all';
+    let currentSearchQuery = '';
+    const expandedSqlSet = new Set(['01']);
+    const activeOutputsSet = new Set(['01']);
+
+    function highlightTSql(rawSql) {
+      let escaped = rawSql
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
+
+      const placeholders = [];
+      const stash = (html) => {
+        const key = `__SQL_TOK_${placeholders.length}__`;
+        placeholders.push(html);
+        return key;
+      };
+
+      escaped = escaped.replace(/'([^']*)'/g, (match) =>
+        stash(`<span class="sql-str">${match}</span>`)
+      );
+
+      const fnRegex = /\b(SUM|COUNT|AVG|MIN|MAX|LAG|LEAD|OVER|YEAR|MONTH|DAY|DATEDIFF|ISNULL|NULLIF)\b(?=\s*\()/gi;
+      escaped = escaped.replace(fnRegex, (match) =>
+        stash(`<span class="sql-fn">${match.toUpperCase()}</span>`)
+      );
+
+      const kwRegex = /\b(SELECT|TOP|DISTINCT|AS|FROM|LEFT|RIGHT|INNER|OUTER|JOIN|ON|WHERE|AND|OR|IN|IS|NULL|NOT|GROUP|BY|HAVING|ORDER|ASC|DESC|CASE|WHEN|THEN|ELSE|END|WITH|CREATE|DATABASE|USE|GO)\b/gi;
+      escaped = escaped.replace(kwRegex, (match) =>
+        stash(`<span class="sql-kw">${match.toUpperCase()}</span>`)
+      );
+
+      escaped = escaped.replace(/\b(\d+(?:\.\d+)?)\b/g, (match) =>
+        stash(`<span class="sql-num">${match}</span>`)
+      );
+
+      placeholders.forEach((html, idx) => {
+        escaped = escaped.replace(`__SQL_TOK_${idx}__`, html);
+      });
+
+      return escaped;
+    }
+
+    function renderSampleOutputHtml(item) {
+      if (!activeOutputsSet.has(item.num)) return '';
+      const liveResult = computeLiveQueryOutput(item.num);
+      const outputData = liveResult || item.sampleOutput;
+      if (!outputData) return '';
+
+      const { execTime, columns, rows } = outputData;
+      const thHtml = columns
+        .map(
+          (col) =>
+            `<th class="px-3.5 py-2 text-left font-mono text-[11px] font-semibold text-teal-300 bg-slate-900/90 border-b border-slate-700 whitespace-nowrap">${col}</th>`
+        )
+        .join('');
+
+      const trHtml = rows
+        .map(
+          (row, rIdx) => `
+          <tr class="${rIdx % 2 === 0 ? 'bg-slate-950/60' : 'bg-slate-900/40'} hover:bg-slate-800/70 transition-colors">
+            ${row
+              .map(
+                (cell) =>
+                  `<td class="px-3.5 py-2 font-mono text-xs text-slate-200 border-b border-slate-800/80 whitespace-nowrap">${cell}</td>`
+              )
+              .join('')}
+          </tr>`
+        )
+        .join('');
+
+      return `
+        <div class="border-t border-slate-800 bg-slate-950 px-4 sm:px-6 py-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span class="font-mono text-xs font-semibold text-emerald-400">
+                Result Grid • (${rows.length} rows • ${execTime})
+              </span>
+            </div>
+            <button
+              type="button"
+              onclick="toggleQueryOutput('${item.num}', false)"
+              class="text-[11px] font-mono text-slate-400 hover:text-white underline cursor-pointer"
+            >
+              Hide Output
+            </button>
+          </div>
+
+          <div class="output-scroll overflow-x-auto rounded-xl border border-slate-800">
+            <table class="min-w-full border-collapse">
+              <thead>
+                <tr>${thHtml}</tr>
+              </thead>
+              <tbody>${trHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSqlQueriesList() {
+      const container = document.getElementById('sqlQueriesContainer');
+      const countLabel = document.getElementById('sqlResultsCount');
+      const qLower = currentSearchQuery.trim().toLowerCase();
+
+      const filtered = allSqlQueries.filter((item) => {
+        const matchesCat = activeSqlCategory === 'all' || item.category === activeSqlCategory;
+        if (!matchesCat) return false;
+        if (!qLower) return true;
+
+        return (
+          item.num.includes(qLower) ||
+          item.title.toLowerCase().includes(qLower) ||
+          item.sql.toLowerCase().includes(qLower) ||
+          item.insight.toLowerCase().includes(qLower) ||
+          item.tags.some((t) => t.toLowerCase().includes(qLower))
+        );
+      });
+
+      countLabel.textContent = `Showing ${filtered.length} of ${allSqlQueries.length} Business Intelligence Queries`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 rounded-2xl bg-brand-surface dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700">
+            <p class="font-display font-bold text-slate-800 dark:text-white text-base">No matching SQL queries found</p>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Try searching for another keyword like <code class="font-mono">JOIN</code>, <code class="font-mono">LAG</code>, <code class="font-mono">Suppliers</code>, or reset the filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((item) => {
+          const isOpen = expandedSqlSet.has(item.num);
+          const isOutputOpen = activeOutputsSet.has(item.num);
+          const tagsHtml = item.tags
+            .map(
+              (tag) =>
+                `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[11px] font-medium border border-slate-200/80 dark:border-slate-700">${tag}</span>`
+            )
+            .join('');
+
+          return `
+            <div class="rounded-2xl border ${isOpen ? 'border-brand-navy/40 dark:border-brand-teal/60 shadow-sm' : 'border-slate-200/90 dark:border-slate-800'} bg-brand-surface dark:bg-slate-950 overflow-hidden transition-all">
+              <div
+                onclick="toggleSqlAccordion('${item.num}')"
+                class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer hover:bg-slate-100/70 dark:hover:bg-slate-900/80 transition-colors"
+              >
+                <div class="flex items-start sm:items-center gap-3.5">
+                  <span class="w-9 h-9 rounded-xl ${isOpen ? 'bg-brand-navy dark:bg-brand-teal text-white' : 'bg-blue-50 dark:bg-slate-800 text-brand-navy dark:text-blue-300'} font-display font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                    #${item.num}
+                  </span>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-brand-teal dark:text-brand-tealLight">${item.categoryLabel}</span>
+                      <div class="flex flex-wrap gap-1">${tagsHtml}</div>
+                    </div>
+                    <h3 class="font-display font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-snug">
+                      ${item.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2 shrink-0 pl-12 sm:pl-0">
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); runQuerySimulation('${item.num}')"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ${isOutputOpen ? 'bg-emerald-600 text-white' : 'bg-teal-50 dark:bg-teal-950/70 hover:bg-brand-teal dark:hover:bg-brand-teal text-brand-teal dark:text-teal-300 hover:text-white border border-brand-teal/30 dark:border-teal-700'} text-xs font-semibold transition-all cursor-pointer"
+                    title="Execute query and preview output table"
+                  >
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                    <span>${isOutputOpen ? 'Output Shown' : 'Run Query'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="event.stopPropagation(); copySingleSql('${item.num}', this)"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-brand-navy dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 hover:text-white border border-slate-200 dark:border-slate-800 text-xs font-semibold transition-all cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span>Copy SQL</span>
+                  </button>
+
+                  <span class="p-1.5 rounded-lg text-slate-400">
+                    <svg class="w-5 h-5 transition-transform ${isOpen ? 'rotate-180 text-brand-navy dark:text-teal-300' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+
+              <div class="${isOpen ? 'block' : 'hidden'} border-t border-slate-200 dark:border-slate-800 bg-brand-slate">
+                <div class="px-4 sm:px-6 py-3 bg-slate-900 border-b border-slate-800 flex items-start gap-2.5">
+                  <span class="px-2 py-0.5 rounded bg-brand-teal/20 text-brand-tealLight border border-brand-teal/30 text-[11px] font-bold uppercase tracking-wider shrink-0 mt-0.5">
+                    Business Insight
+                  </span>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    ${item.insight}
+                  </p>
+                </div>
+
+                <div class="p-4 sm:p-6 overflow-x-auto">
+                  <pre class="font-mono text-xs sm:text-sm leading-relaxed text-slate-100"><code>${highlightTSql(item.sql)}</code></pre>
+                </div>
+
+                ${renderSampleOutputHtml(item)}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function runQuerySimulation(num) {
+      expandedSqlSet.add(num);
+      if (activeOutputsSet.has(num)) {
+        activeOutputsSet.delete(num);
+      } else {
+        activeOutputsSet.add(num);
+      }
+      renderSqlQueriesList();
+    }
+
+    function toggleQueryOutput(num, show) {
+      if (show) {
+        activeOutputsSet.add(num);
+      } else {
+        activeOutputsSet.delete(num);
+      }
+      renderSqlQueriesList();
+    }
+
+    function toggleSqlAccordion(num) {
+      if (expandedSqlSet.has(num)) {
+        expandedSqlSet.delete(num);
+      } else {
+        expandedSqlSet.add(num);
+      }
+      renderSqlQueriesList();
+    }
+
+    function toggleAllSqlCards(expand) {
+      if (expand) {
+        allSqlQueries.forEach((q) => expandedSqlSet.add(q.num));
+      } else {
+        expandedSqlSet.clear();
+      }
+      renderSqlQueriesList();
+    }
+
+    function setSqlCategory(cat, clickedBtn) {
+      activeSqlCategory = cat;
+      document.querySelectorAll('.sql-cat-btn').forEach((btn) => {
+        btn.className =
+          'sql-cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer';
+      });
+      clickedBtn.className =
+        'sql-cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-navy text-white shadow-xs transition-all cursor-pointer';
+
+      renderSqlQueriesList();
+    }
+
+    function handleSqlSearch(val) {
+      currentSearchQuery = val;
+      if (val.trim().length > 0) {
+        allSqlQueries.forEach((q) => expandedSqlSet.add(q.num));
+      }
+      renderSqlQueriesList();
+    }
+
+    function copySingleSql(num, btnElement) {
+      const item = allSqlQueries.find((q) => q.num === num);
+      if (!item) return;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = item.sql;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        const labelSpan = btnElement.querySelector('span');
+        const originalText = labelSpan.textContent;
+        labelSpan.textContent = 'Copied!';
+        btnElement.classList.add('bg-brand-teal', 'text-white');
+        setTimeout(() => {
+          labelSpan.textContent = originalText;
+          btnElement.classList.remove('bg-brand-teal', 'text-white');
+        }, 1800);
+      } catch (err) {
+        showToast('Copy Notice', 'Unable to copy automatically. Please expand and copy the code block.');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    function downloadFullSqlScript() {
+      const header = `CREATE DATABASE E_commerce;\nGO\nUSE E_commerce;\nGO\n\n`;
+      const body = allSqlQueries
+        .map(
+          (q) =>
+            `-- ============== ${parseInt(q.num, 10)}. ${q.title} ==============\n${q.sql}\n-- ====================================================================================== --\n`
+        )
+        .join('\n');
+
+      const fullScript = header + body;
+      const blob = new Blob([fullScript], { type: 'application/sql;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'SQLQuery1.sql';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('SQLQuery1.sql Downloaded', 'Complete 25-query T-SQL script for database E_commerce saved to your device.');
+    }
+
+    function filterTimeline(category, clickedBtn) {
+      document.querySelectorAll('.timeline-filter-btn').forEach((btn) => {
+        btn.className = 'timeline-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-navy transition-all cursor-pointer';
+      });
+      clickedBtn.className = 'timeline-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-brand-navy text-white shadow-xs transition-all cursor-pointer';
+
+      document.querySelectorAll('.timeline-item').forEach((item) => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    function togglePresenterBanner() {
+      document.getElementById('presenterBanner').classList.toggle('hidden');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    let toastTimeout;
+    function showToast(title, message) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      toast.classList.remove('hidden');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCsvTabs();
+      renderActiveCsvTable();
+      renderSqlQueriesList();
+      autoFetchAllCsvs();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      document.querySelectorAll('.reveal-card').forEach((card) => observer.observe(card));
+    });
+  </script>
+</body>
+</html>

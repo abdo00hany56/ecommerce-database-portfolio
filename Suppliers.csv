@@ -1,0 +1,21 @@
+﻿supplier_id,supplier_name,phone,email,city,country
+SUP-1,Supplier Company 1,+20 101 125 5506,supplier1@example.com,Tanta,Egypt
+SUP-2,Supplier Company 2,+20 103 242 2679,supplier2@example.com,Ismailia,Egypt
+SUP-3,Supplier Company 3,+20 101 704 7912,supplier3@example.com,Cairo,Egypt
+SUP-4,Supplier Company 4,+20 100 195 4582,supplier4@example.com,Tanta,Egypt
+SUP-5,Supplier Company 5,+20 108 716 1434,supplier5@example.com,Ismailia,Egypt
+SUP-6,Supplier Company 6,+20 103 833 9928,supplier6@example.com,Aswan,Egypt
+SUP-7,Supplier Company 7,+20 103 559 5557,supplier7@example.com,Cairo,Egypt
+SUP-8,Supplier Company 8,+20 102 814 7924,supplier8@example.com,Mahalla,Egypt
+SUP-9,Supplier Company 9,+20 104 259 4527,supplier9@example.com,Mahalla,Egypt
+SUP-10,Supplier Company 10,+20 101 194 7224,supplier10@example.com,Alexandria,Egypt
+SUP-11,Supplier Company 11,+20 105 967 6635,supplier11@example.com,Zagazig,Egypt
+SUP-12,Supplier Company 12,+20 104 926 1711,supplier12@example.com,Port Said,Egypt
+SUP-13,Supplier Company 13,+20 108 227 7201,supplier13@example.com,Alexandria,Egypt
+SUP-14,Supplier Company 14,+20 108 400 6925,supplier14@example.com,Zagazig,Egypt
+SUP-15,Supplier Company 15,+20 103 821 2139,supplier15@example.com,Cairo,Egypt
+SUP-16,Supplier Company 16,+20 103 891 5741,supplier16@example.com,Alexandria,Egypt
+SUP-17,Supplier Company 17,+20 103 987 2654,supplier17@example.com,Aswan,Egypt
+SUP-18,Supplier Company 18,+20 104 564 6977,supplier18@example.com,Giza,Egypt
+SUP-19,Supplier Company 19,+20 105 463 4432,supplier19@example.com,Mansoura,Egypt
+SUP-20,Supplier Company 20,+20 101 723 3803,supplier20@example.com,Ismailia,Egypt

@@ -1,0 +1,81 @@
+﻿customer_id,first_name,last_name,email,phone,city,registration_date
+CUST-1,Hana,Mahmoud,customer1@example.com,+20 116 517 6421,Ismailia,4/22/2024
+CUST-2,Karim,Hassan,customer2@example.com,+20 113 952 7883,Aswan,7/15/2025
+CUST-3,Rana,Nabil,customer3@example.com,+20 110 977 7232,Port Said,1/7/2023
+CUST-4,Amr,Salama,customer4@example.com,+20 116 973 7865,Ismailia,2/4/2025
+CUST-5,Ziad,Younes,customer5@example.com,+20 119 325 8999,Tanta,10/7/2023
+CUST-6,Karim,Fathy,customer6@example.com,+20 110 498 6507,Aswan,1/11/2025
+CUST-7,Nada,Samir,customer7@example.com,+20 117 230 9751,Cairo,7/17/2025
+CUST-8,Laila,Abdelrahman,customer8@example.com,+20 119 778 1444,Alexandria,10/20/2024
+CUST-9,Karim,Ali,customer9@example.com,+20 117 286 1823,Mansoura,1/24/2024
+CUST-10,Malak,Ibrahim,customer10@example.com,+20 117 434 6529,Aswan,10/12/2023
+CUST-11,Karim,Salama,customer11@example.com,+20 111 581 1317,Ismailia,2/23/2023
+CUST-12,Amr,Ibrahim,customer12@example.com,+20 111 899 1659,Cairo,8/30/2025
+CUST-13,Ali,Ibrahim,customer13@example.com,+20 110 736 3496,Tanta,5/10/2023
+CUST-14,Mahmoud,Tarek,customer14@example.com,+20 111 677 4571,Port Said,12/17/2024
+CUST-15,Khaled,Younes,customer15@example.com,+20 115 271 2876,Giza,9/14/2025
+CUST-16,Farah,Mahmoud,customer16@example.com,+20 119 126 6111,Zagazig,11/24/2024
+CUST-17,Laila,Sayed,customer17@example.com,+20 113 177 4978,Alexandria,12/14/2024
+CUST-18,Farah,Samir,customer18@example.com,+20 119 924 2983,Zagazig,3/12/2025
+CUST-19,Omar,Khaled,customer19@example.com,+20 118 538 7071,Alexandria,6/2/2024
+CUST-20,Malak,Hassan,customer20@example.com,+20 116 942 9031,Alexandria,3/19/2024
+CUST-21,Amr,Tarek,customer21@example.com,+20 117 824 3506,Aswan,6/30/2023
+CUST-22,Nour,Tarek,customer22@example.com,+20 114 730 9817,Port Said,4/21/2024
+CUST-23,Karim,Samir,customer23@example.com,+20 119 374 6280,Tanta,4/30/2025
+CUST-24,Youssef,Salama,customer24@example.com,+20 117 349 8613,Zagazig,9/16/2024
+CUST-25,Laila,Khaled,customer25@example.com,+20 110 606 6325,Giza,5/14/2024
+CUST-26,Hana,Khaled,customer26@example.com,+20 114 448 5581,Zagazig,12/19/2024
+CUST-27,Khaled,Mansour,customer27@example.com,+20 110 629 4130,Alexandria,9/5/2023
+CUST-28,Karim,Fathy,customer28@example.com,+20 118 876 4937,Port Said,10/23/2024
+CUST-29,Mahmoud,Fathy,customer29@example.com,+20 110 195 5820,Tanta,2/19/2024
+CUST-30,Ali,Salama,customer30@example.com,+20 119 477 8753,Ismailia,6/27/2024
+CUST-31,Amr,Sayed,customer31@example.com,+20 118 438 6764,Port Said,10/5/2023
+CUST-32,Farah,Salama,customer32@example.com,+20 113 223 4155,Mahalla,5/3/2023
+CUST-33,Ziad,Younes,customer33@example.com,+20 112 296 4545,Port Said,10/11/2023
+CUST-34,Rana,Younes,customer34@example.com,+20 118 711 5636,Alexandria,5/2/2025
+CUST-35,Hana,Salama,customer35@example.com,+20 113 469 3939,Mansoura,1/15/2023
+CUST-36,Ziad,Ali,customer36@example.com,+20 114 146 1893,Ismailia,10/27/2023
+CUST-37,Salma,Tarek,customer37@example.com,+20 117 205 1200,Zagazig,10/19/2023
+CUST-38,Mahmoud,Fathy,customer38@example.com,+20 117 448 4020,Cairo,9/16/2023
+CUST-39,Mahmoud,Mahmoud,customer39@example.com,+20 111 510 9056,Alexandria,8/13/2024
+CUST-40,Omar,Ali,customer40@example.com,+20 112 930 5978,Alexandria,9/12/2023
+CUST-41,Mariam,Mansour,customer41@example.com,+20 116 720 4697,Ismailia,1/25/2024
+CUST-42,Aya,Gamal,customer42@example.com,+20 117 404 8025,Mansoura,8/5/2024
+CUST-43,Mostafa,Hassan,customer43@example.com,+20 119 857 2625,Tanta,10/2/2024
+CUST-44,Hana,Salama,customer44@example.com,+20 111 260 4929,Giza,7/19/2024
+CUST-45,Youssef,Ali,customer45@example.com,+20 110 518 8381,Zagazig,4/26/2024
+CUST-46,Farah,Hassan,customer46@example.com,+20 113 395 5632,Port Said,3/14/2023
+CUST-47,Ali,Gamal,customer47@example.com,+20 114 906 4241,Aswan,4/28/2023
+CUST-48,Ziad,Ibrahim,customer48@example.com,+20 112 372 3330,Alexandria,3/3/2023
+CUST-49,Nada,Younes,customer49@example.com,+20 114 709 5728,Port Said,5/8/2023
+CUST-50,Aya,Nabil,customer50@example.com,+20 114 816 7594,Mansoura,5/27/2024
+CUST-51,Ziad,Fathy,customer51@example.com,+20 117 182 1653,Aswan,1/22/2025
+CUST-52,Malak,Abdelrahman,customer52@example.com,+20 114 126 2496,Tanta,9/11/2025
+CUST-53,Rana,Abdelrahman,customer53@example.com,+20 110 883 5415,Zagazig,2/11/2023
+CUST-54,Nada,Fathy,customer54@example.com,+20 118 767 8245,Mansoura,7/5/2023
+CUST-55,Rana,Sayed,customer55@example.com,+20 117 193 8700,Mahalla,2/23/2024
+CUST-56,Malak,Khaled,customer56@example.com,+20 111 978 3634,Mahalla,2/26/2024
+CUST-57,Mahmoud,Salama,customer57@example.com,+20 116 933 1601,Port Said,4/1/2023
+CUST-58,Malak,Salama,customer58@example.com,+20 115 218 7622,Ismailia,4/24/2025
+CUST-59,Ahmed,Tarek,customer59@example.com,+20 118 573 7770,Cairo,7/12/2023
+CUST-60,Nour,Khaled,customer60@example.com,+20 119 874 9167,Port Said,2/17/2025
+CUST-61,Omar,Ibrahim,customer61@example.com,+20 114 662 3146,Mansoura,3/24/2024
+CUST-62,Mahmoud,Mahmoud,customer62@example.com,+20 110 745 4920,Giza,11/15/2023
+CUST-63,Ziad,Hassan,customer63@example.com,+20 118 517 2527,Tanta,5/11/2025
+CUST-64,Mariam,Fathy,customer64@example.com,+20 111 763 3522,Port Said,8/13/2025
+CUST-65,Farah,Mansour,customer65@example.com,+20 114 525 8905,Port Said,9/7/2023
+CUST-66,Aya,Mansour,customer66@example.com,+20 112 492 4122,Zagazig,6/4/2024
+CUST-67,Salma,Samir,customer67@example.com,+20 111 382 7798,Mahalla,8/14/2025
+CUST-68,Nour,Salama,customer68@example.com,+20 110 389 5891,Zagazig,8/16/2024
+CUST-69,Mahmoud,Samir,customer69@example.com,+20 112 557 9824,Port Said,12/20/2023
+CUST-70,Malak,Mansour,customer70@example.com,+20 118 486 8460,Mahalla,6/9/2025
+CUST-71,Hana,Nabil,customer71@example.com,+20 113 685 7274,Tanta,5/26/2025
+CUST-72,Karim,Hassan,customer72@example.com,+20 115 862 8749,Aswan,1/31/2024
+CUST-73,Salma,Fathy,customer73@example.com,+20 110 229 9229,Zagazig,12/6/2023
+CUST-74,Mariam,Samir,customer74@example.com,+20 117 202 9617,Port Said,1/16/2023
+CUST-75,Salma,Sayed,customer75@example.com,+20 112 176 8692,Mansoura,12/13/2023
+CUST-76,Mostafa,Nabil,customer76@example.com,+20 116 765 2315,Mahalla,5/22/2025
+CUST-77,Ziad,Sayed,customer77@example.com,+20 115 741 8994,Ismailia,2/6/2023
+CUST-78,Mostafa,Mahmoud,customer78@example.com,+20 113 746 5708,Tanta,2/3/2025
+CUST-79,Youssef,Sayed,customer79@example.com,+20 111 878 2646,Port Said,6/20/2023
+CUST-80,Farah,Gamal,customer80@example.com,+20 110 147 6314,Cairo,10/28/2023
